@@ -1,0 +1,27 @@
+# Feature: Visual AI Regression Testing
+
+## Objective
+Detect unintended visual changes (layout shifts, color changes, missing images, overlapping text) that functional assertions miss, while ignoring expected, dynamic changes (e.g., ads, timestamps, user-specific avatars).
+
+## Competitor Benchmark
+- **Applitools**: Uses "Visual AI" to mimic human eye and brain, ignoring minor rendering differences (anti-aliasing, 1px shifts) but catching meaningful layout breaks.
+- **Percy (BrowserStack)**: Snapshot-based visual testing with DOM-aware diffing to highlight exact changed regions.
+
+## Detailed Workflow
+1. **Baseline Capture**: During the first successful test run, the QA agent captures full-page screenshots and DOM snapshots, marking them as the "Approved Baseline".
+2. **Regression Run**: On subsequent runs, the agent captures new screenshots at the same viewport sizes and scroll positions.
+3. **AI Diff Analysis**: 
+   - Agent compares the new screenshot against the baseline.
+   - Agent applies an "ignore regions" mask for dynamic content (configured via selectors or AI detection of changing text).
+   - Agent calculates a visual difference score.
+4. **Triage**: 
+   - If the difference is below the threshold: Test passes silently.
+   - If the difference is above the threshold: Test fails, and the agent generates a side-by-side diff image highlighting the changed regions.
+5. **Resolution**: User reviews the diff in the dashboard. If it's an intended change, the user clicks "Approve", updating the baseline. If it's a bug, a ticket is auto-created.
+
+## Implementation & Testing Checklist
+- [ ] Integrate a visual diffing library (e.g., Resemble.js, Pixelmatch) or a cloud visual testing API.
+- [ ] Implement a configuration system for "ignore regions" (e.g., `@visual-ignore` annotations in the test code).
+- [ ] Test Case: Change the background color of a header. Verify the agent flags it as a visual regression.
+- [ ] Test Case: Add a dynamic timestamp to the page. Verify the agent ignores it and the test still passes.
+- [ ] Test Case: Ensure cross-browser/cross-viewport visual baselines are stored and compared independently.

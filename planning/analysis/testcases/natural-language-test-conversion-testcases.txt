@@ -1,0 +1,39 @@
+# Test Plan: Natural Language to Test Conversion (NL2Test)
+
+## Test Group: Intent Parsing & Step Generation
+**Objective**: Verify the LLM-powered agent can accurately parse natural language and generate structured, executable test steps.
+
+### Test Cases
+- **TC-NL-001 (High)**: Simple Linear Flow
+  - **Steps**: Input: "Go to the login page, enter 'admin@test.com' and 'password123', click submit, and verify the welcome message."
+  - **Expected Result**: Agent outputs a structured JSON or code block with exact `navigate`, `fill`, `click`, and `assertText` steps, mapping to known selectors.
+- **TC-NL-002 (High)**: Ambiguous Prompt Handling
+  - **Steps**: Input: "Test the search functionality."
+  - **Expected Result**: Agent either asks a clarifying question (e.g., "Which search bar? What should I search for?") or generates a sensible default test (e.g., searching for a known product ID and asserting results > 0).
+- **TC-NL-003 (Critical)**: Conditional Logic Translation
+  - **Steps**: Input: "If the user is an admin, click the 'Settings' tab. Otherwise, verify the 'Settings' tab is hidden."
+  - **Expected Result**: Agent generates a test script with proper conditional branching (e.g., `if (await page.isVisible('#admin-badge')) { ... } else { ... }`).
+
+## Test Group: Context Enrichment & Hallucination Prevention
+**Objective**: Verify the agent grounds its generated tests in the actual application state, avoiding made-up selectors or actions.
+
+### Test Cases
+- **TC-NL-004 (Critical)**: Selector Grounding
+  - **Steps**: Input: "Click the 'Checkout' button." Provide the agent with the current page's DOM tree or Page Object Model.
+  - **Expected Result**: Agent uses the actual selector from the provided context (e.g., `#btn-checkout-primary`) rather than hallucinating a generic one like `button:contains('Checkout')`.
+- **TC-NL-005 (Medium)**: Out-of-Scope Request Rejection
+  - **Steps**: Input: "Send an email to the user after registration." (When the agent only has web UI context, not backend email service access).
+  - **Expected Result**: Agent recognizes the limitation and either skips the step with a warning or requests an API testing hook.
+
+## Test Group: Output Formatting & Integration
+**Objective**: Verify the generated output is compatible with the target execution environment.
+
+### Test Cases
+- **TC-NL-006 (High)**: Framework-Specific Output
+  - **Steps**: Request the same natural language test, but specify "Output as Playwright TypeScript" and then "Output as Gherkin Feature File".
+  - **Expected Result**: Agent correctly formats the output to match the syntax and best practices of the requested framework.
+
+## Architecture & Design Evaluation Checkpoints
+- [ ] **Prompt Engineering**: Are we using structured output formats (e.g., JSON Schema, Zod validation) to ensure the LLM's output is deterministic and parseable by our execution engine?
+- [ ] **Context Window Management**: How do we efficiently feed the relevant DOM/Page Object Model to the LLM without exceeding token limits or confusing the model with irrelevant page data?
+- [ ] **Feedback Loop**: Is there a mechanism for the user to correct the agent's generated test (e.g., "No, use the ID selector, not the class"), and does the agent learn from this correction for future prompts?

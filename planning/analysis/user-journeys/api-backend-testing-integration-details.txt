@@ -1,0 +1,25 @@
+# User Journey: API & Backend Testing Integration
+
+## Persona: Backend Developer / SDET
+## Objective: Seamlessly blend API-level testing with UI testing to create robust, fast, and resilient end-to-end validation without UI flakiness.
+
+## Competitive Benchmark
+- **Competitors (UI-first tools)**: Treat API testing as an afterthought, requiring separate tools (Postman) or complex custom scripts to mock backends during UI tests.
+- **Greenlight Advantage: Native, AI-assisted API mocking and validation that integrates directly into the UI test flow, allowing tests to bypass flaky third-party services.
+
+## Step-by-Step User Journey
+1. **API Discovery**: Developer imports an OpenAPI/Swagger spec or allows Greenlight to record network traffic during a manual UI session.
+2. **Mock Generation**: Developer highlights a flaky third-party service (e.g., a payment gateway) and asks Greenlight: "Mock this endpoint to return a 200 OK with a successful transaction ID."
+3. **Test Composition**: Greenlight automatically injects the network interception code (e.g., Playwright `page.route()`) into the UI test script at the appropriate step.
+4. **Hybrid Execution**: The test runs. The UI interacts with the frontend, but the backend call is intercepted and served by Greenlight's deterministic mock, ensuring 100% reliability.
+5. **API-First Validation**: For pure backend tests, the developer types: "Test the `/api/users` POST endpoint with invalid JSON." Greenlight generates an API-only test that asserts the correct 400 status code and error message, running in milliseconds without a browser.
+
+## System Expectations (Must Work)
+- [ ] **Seamless Network Interception**: The platform must support robust request/response mocking, including dynamic response generation based on request payloads.
+- [ ] **Schema Validation**: API tests must automatically validate response bodies against the provided OpenAPI/Swagger schema, flagging any undocumented or missing fields.
+- [ ] **Unified Reporting**: API test results and UI test results must appear in the same unified dashboard, with clear indicators of which layer failed.
+- [ ] **Zero-Boilerplate Mocking**: Creating a mock should not require writing complex routing logic; natural language or simple UI toggles should suffice.
+
+## Success Metrics
+- Percentage of end-to-end tests utilizing API mocking for stability: > 60%.
+- Execution time of hybrid tests: < 30% of traditional full-stack UI tests.

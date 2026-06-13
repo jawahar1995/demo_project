@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Greenlight Recorder</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; width: 360px; background: #f8fafc; color: #0f172a; }
+    header { background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 14px 16px; }
+    header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+    header p { margin: 2px 0 0; font-size: 11px; opacity: 0.9; }
+    main { padding: 14px 16px; }
+    label { display: block; font-size: 11px; font-weight: 600; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; margin-top: 12px; }
+    label:first-child { margin-top: 0; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; }
+    textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+    button { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 0; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; background: #0f172a; color: #fff; margin-top: 10px; }
+    button.primary { background: #10b981; }
+    button.danger { background: #ef4444; }
+    button.ghost { background: #e2e8f0; color: #0f172a; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill.green { background: #d1fae5; color: #065f46; }
+    .pill.amber { background: #fef3c7; color: #92400e; }
+    .pill.slate { background: #e2e8f0; color: #334155; }
+    .pill.rose { background: #fee2e2; color: #991b1b; }
+    .stat { font-size: 12px; color: #475569; margin-top: 8px; }
+    .stat strong { color: #0f172a; }
+    .err { background: #fee2e2; color: #991b1b; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-top: 10px; }
+    .ok { background: #d1fae5; color: #065f46; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-top: 10px; }
+    .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .footer { font-size: 10px; color: #94a3b8; padding: 8px 16px 12px; }
+    a { color: #059669; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Greenlight Recorder</h1>
+    <p id="sub">Phase F-1 · sign in to start recording</p>
+  </header>
+  <main>
+    <div id="signin">
+      <label for="api_base">Greenlight URL</label>
+      <input id="api_base" placeholder="https://greenlightyourapp.com" />
+      <label for="token">Extension token</label>
+      <textarea id="token" rows="3" placeholder="Paste the JWT from /extension-auth"></textarea>
+      <div class="hint">Open <code>/extension-auth</code> in Greenlight to issue a 24h token. The extension calls <code>/api</code> through this URL.</div>
+      <button id="sign_in" class="primary">Sign in</button>
+      <div id="signin_status"></div>
+    </div>
+
+    <div id="signed_in" style="display:none">
+      <div class="stat">Signed in as <strong id="who">…</strong></div>
+      <label for="project">Project</label>
+      <select id="project"></select>
+      <label for="plan">Plan (optional)</label>
+      <select id="plan"><option value="">— use active plan —</option></select>
+      <label for="case_name">Case name</label>
+      <input id="case_name" placeholder="e.g. Login flow" />
+      <button id="start" class="primary">Start recording</button>
+      <button id="sign_out" class="ghost">Sign out</button>
+    </div>
+
+    <div id="recording_panel" style="display:none">
+      <div class="stat">Status: <span class="pill green" id="status_pill">Recording</span></div>
+      <div class="stat">Events captured: <strong id="event_count">0</strong></div>
+      <div class="stat">Last event: <span id="last_event">—</span></div>
+      <div class="hint">Right-click any element on the page to add an assertion.</div>
+      <button id="stop" class="primary">Stop &amp; save as case</button>
+      <button id="cancel" class="danger">Cancel without saving</button>
+    </div>
+
+    <div id="finalized" style="display:none">
+      <div class="ok" id="finalized_msg">Saved.</div>
+      <button id="new_recording" class="primary">Record another</button>
+    </div>
+
+    <div id="err" class="err" style="display:none"></div>
+  </main>
+  <div class="footer">Greenlight Recorder · MV3 · v0.1.0</div>
+  <script src="popup.js"></script>
+</body>
+</html>

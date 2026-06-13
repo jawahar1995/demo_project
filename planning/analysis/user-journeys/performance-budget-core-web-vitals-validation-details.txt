@@ -1,0 +1,26 @@
+# User Journey: Performance Budget & Core Web Vitals Validation
+
+## Persona: Frontend Developer / Performance Engineer
+## Objective: Catch performance regressions (e.g., slow LCP, high INP, large bundle sizes) at the exact moment a feature is merged, preventing performance debt from reaching production.
+
+## Competitive Benchmark
+- **Competitors (Traditional E2E Tools)**: Focus purely on functional pass/fail. Performance testing is relegated to separate, infrequent Lighthouse CI runs or dedicated load testing tools, creating a disconnect between feature code and performance impact.
+- **Greenlight Advantage**: Performance validation is implicitly baked into every functional test execution. The AI enforces performance budgets alongside functional assertions, failing the test if the feature works but degrades the user experience.
+
+## Step-by-Step User Journey
+1. **Budget Definition**: Developer defines performance budgets in the Greenlight config (e.g., "LCP < 2.5s", "Total JS < 300kb", "No layout shifts > 0.1").
+2. **Functional Execution**: The standard E2E test runs (e.g., "Navigate to product page, add to cart").
+3. **Silent Performance Capture**: As the test executes, Greenlight's agent silently captures Core Web Vitals (LCP, FID/INP, CLS) and network payload sizes for each critical page transition.
+4. **Dual Validation**: The test evaluates both functional assertions ("Cart count is 1") AND performance budgets ("LCP was 1.8s, PASS").
+5. **Regression Flagging**: If a developer adds a heavy, unoptimized image, the functional test passes, but the performance assertion fails. 
+6. **Actionable Remediation**: The failure report highlights the exact asset causing the regression (e.g., "Unoptimized image 'hero-banner.jpg' added 1.2MB") and suggests the fix (e.g., "Convert to WebP and add lazy loading").
+
+## System Expectations (Must Work)
+- [ ] **Zero-Overhead Capture**: Performance metrics must be gathered using native browser APIs (e.g., PerformanceObserver) without significantly skewing the actual render times.
+- [ ] **Granular Attribution**: The system must be able to attribute a performance regression to a specific file or network request changed in the recent Git commit.
+- [ ] **Environment Normalization**: Performance metrics must be normalized or run in highly consistent, isolated cloud containers to prevent "noisy neighbor" false positives.
+- [ ] **Progressive Enhancement**: The system should allow "warning" thresholds (e.g., LCP < 3.0s warns, LCP > 4.0s fails) to prevent CI blockage on minor, acceptable fluctuations.
+
+## Success Metrics
+- Percentage of performance regressions caught in PR vs. Production: > 90%.
+- Reduction in separate, dedicated performance testing pipeline runs: > 50%.

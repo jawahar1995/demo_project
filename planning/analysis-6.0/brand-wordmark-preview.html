@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Greenlight Brand Wordmark Preview</title>
+    <style>
+      :root {
+        --emerald: #059669;
+        --emerald-bright: #10b981;
+        --mint: #34d399;
+        --ink: #07111f;
+        --slate: #64748b;
+        --dark: #030712;
+        --panel-dark: #07111f;
+        --line-light: #e5e7eb;
+        --line-dark: #182436;
+        --blue-accent: #25588f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: #f3f4f6;
+        color: var(--ink);
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 36px 20px 48px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      .intro {
+        margin: 0 0 28px;
+        color: #475569;
+        font-size: 15px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .theme {
+        border: 1px solid var(--line-light);
+        background: #ffffff;
+        min-height: 540px;
+      }
+
+      .theme.dark {
+        border-color: var(--line-dark);
+        background: var(--dark);
+        color: #f8fafc;
+      }
+
+      .theme-title {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line-light);
+        font-weight: 750;
+      }
+
+      .dark .theme-title {
+        border-bottom-color: var(--line-dark);
+      }
+
+      .sample {
+        padding: 20px;
+        border-bottom: 1px solid var(--line-light);
+      }
+
+      .dark .sample {
+        border-bottom-color: var(--line-dark);
+      }
+
+      .sample:last-child {
+        border-bottom: 0;
+      }
+
+      .sample-label {
+        margin-bottom: 14px;
+        font-size: 12px;
+        color: var(--slate);
+        font-weight: 700;
+      }
+
+      .dark .sample-label {
+        color: #94a3b8;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 3px;
+        background: var(--emerald);
+        color: #ecfdf5;
+      }
+
+      .icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-copy {
+        min-width: 0;
+      }
+
+      .wordmark {
+        font-size: 20px;
+        line-height: 0.95;
+        font-weight: 950;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+
+      .subtitle {
+        margin-top: 7px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.28em;
+        color: #64748b;
+      }
+
+      .dark .subtitle {
+        color: #cbd5e1;
+      }
+
+      .button-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+      }
+
+      .button {
+        height: 34px;
+        padding: 0 14px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .button.primary {
+        border-color: var(--emerald);
+        background: var(--emerald);
+        color: #ffffff;
+      }
+
+      .dark .button {
+        border-color: #334155;
+        background: #111827;
+        color: #e5e7eb;
+      }
+
+      .dark .button.primary {
+        border-color: var(--emerald-bright);
+        background: var(--emerald);
+        color: #ffffff;
+      }
+
+      .dark-clean-green {
+        color: #ffffff;
+      }
+
+      .dark-clean-light,
+      .light-clean-light,
+      .signal-light,
+      .premium-light {
+        color: var(--emerald);
+      }
+
+      .light-clean-green,
+      .signal-green,
+      .premium-green {
+        color: var(--ink);
+      }
+
+      .dark-accent-green-start {
+        color: #ffffff;
+      }
+
+      .dark-accent-green-end {
+        color: #ffffff;
+        background: var(--blue-accent);
+        padding: 0 2px;
+      }
+
+      .dark-accent-light {
+        color: var(--emerald-bright);
+      }
+
+      .dark-signal-green {
+        color: #e2e8f0;
+      }
+
+      .dark-signal-light {
+        color: var(--mint);
+      }
+
+      .dark-premium-green {
+        color: #f8fafc;
+      }
+
+      .dark-premium-light {
+        color: var(--emerald-bright);
+      }
+
+      .notes {
+        margin-top: 10px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .dark .notes {
+        color: #94a3b8;
+      }
+
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Greenlight Wordmark Preview</h1>
+      <p class="intro">Four possible brand treatments shown inside a realistic navigation/header context.</p>
+
+      <div class="grid">
+        <section class="theme">
+          <div class="theme-title">Light Mode</div>
+
+          <article class="sample">
+            <div class="sample-label">1. Clean Split Wordmark</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="light-clean-green">GREEN</span><span class="light-clean-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">Very clean, least likely to feel dated.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">2. Subtle Accent Block</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="light-clean-green">GREEN</span><span class="light-clean-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">In light mode I would avoid the blue block; it competes with the icon.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">3. Signal / Status Style</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="signal-green">GREEN</span><span class="signal-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">Product-aligned and practical: pass/fail, release readiness, confidence.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">4. Premium Console Style</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="premium-green">GREEN</span><span class="premium-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">My recommended direction: crisp, serious, and easy to use everywhere.</div>
+          </article>
+        </section>
+
+        <section class="theme dark">
+          <div class="theme-title">Dark Mode</div>
+
+          <article class="sample">
+            <div class="sample-label">1. Clean Split Wordmark</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="dark-clean-green">GREEN</span><span class="dark-clean-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">The most reliable option for dark sidebars and dense dashboards.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">2. Subtle Accent Block</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="dark-accent-green-start">GRE</span><span class="dark-accent-green-end">EN</span><span class="dark-accent-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">Closest to your screenshot. Distinctive, but a bit more decorative.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">3. Signal / Status Style</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="dark-signal-green">GREEN</span><span class="dark-signal-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">Softer than pure white, with a stronger “green light” cue.</div>
+          </article>
+
+          <article class="sample">
+            <div class="sample-label">4. Premium Console Style</div>
+            <div class="nav-row">
+              <div class="brand">
+                <div class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="currentColor" />
+                    <path d="M7.5 12.5l3 3 6.5-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="brand-copy">
+                  <div class="wordmark"><span class="dark-premium-green">GREEN</span><span class="dark-premium-light">LIGHT</span></div>
+                  <div class="subtitle">FREE</div>
+                </div>
+              </div>
+              <div class="button-row"><button class="button">Docs</button><button class="button primary">New test</button></div>
+            </div>
+            <div class="notes">My pick: polished, readable, and strong in a console-style UI.</div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

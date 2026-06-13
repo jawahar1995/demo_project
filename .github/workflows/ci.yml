@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+        options: --health-cmd "mongosh --eval 'db.runCommand({ping:1})'" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+      # Audit B6/c-5 — quarantine burn-down guard. The quarantine map may
+      # shrink but never grow; the count lands in the job summary so the
+      # burn-down is visible on every PR.
+      - name: Quarantine guard
+        working-directory: backend
+        run: python tests/check_quarantine.py
+      # Chunk C2 — split pytest into unit + integration lanes.
+      # CI runs BOTH on every PR. Unit lane is fast (<60s) and gates
+      # quickly; integration lane is the existing full-Mongo run
+      # (~12 min) that catches HTTP/route-level regressions.
+      - name: Run tests — unit lane (fast)
+        working-directory: backend
+        run: pytest tests/ -v --tb=short
+        env:
+          MONGO_URL: mongodb://localhost:27017
+          DB_NAME: test_greenlight
+          REACT_APP_BACKEND_URL: http://localhost:8000
+
+      - name: Run tests — integration lane
+        working-directory: backend
+        run: >-
+          pytest tests/ -v
+          --ignore=tests/stress
+          --ignore=tests/live
+          --override-ini="addopts="
+          -m "not unit and not live and not slow and not network and not quarantine and not requires_openrouter and not requires_s3 and not requires_resend and not requires_saml"
+          --tb=short
+          --cov=. --cov-report=term-missing --cov-report=xml
+        env:
+          MONGO_URL: mongodb://localhost:27017
+          DB_NAME: test_greenlight
+          REACT_APP_BACKEND_URL: http://localhost:8000
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: frontend
+        run: yarn install --frozen-lockfile
+      - name: Run tests
+        working-directory: frontend
+        run: yarn test --coverage --watchAll=false
+      - name: Build
+        working-directory: frontend
+        run: yarn build
+
+  # Audit c-2 — smoke E2E against a deployed environment. Runs only when
+  # the GREENLIGHT_E2E_BASE_URL secret is configured (e.g. a staging URL).
+  # Tier-2/3 tests additionally need GREENLIGHT_E2E_SEEDED / _BILLING.
+  smoke-e2e:
+    runs-on: ubuntu-latest
+    if: ${{ vars.GREENLIGHT_E2E_BASE_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        working-directory: e2e
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Run smoke suite
+        working-directory: e2e
+        run: npx playwright test
+        env:
+          GREENLIGHT_E2E_BASE_URL: ${{ vars.GREENLIGHT_E2E_BASE_URL }}
+          GREENLIGHT_E2E_SEEDED: ${{ vars.GREENLIGHT_E2E_SEEDED }}
+          GREENLIGHT_E2E_BILLING: ${{ vars.GREENLIGHT_E2E_BILLING }}
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: e2e/test-results/
+          retention-days: 7

@@ -1,0 +1,123 @@
+<analysis>**original_problem_statement**: 
+Build Greenlight, an AI-powered automated QA testing platform. The SaaS allows users to create projects, discover test cases by AI crawling, generate/manage test plans, and execute them via Playwright. Features include live tracking, PDF exports, CI/CD webhook YAML generation, Cron scheduling, self-healing selectors, priority routing notifications, AI token usage tracking, and a built-in customer service ticket/feedback portal.
+
+**User's preferred language**: English
+INSTRUCT: Respond in the user's preferred language only.
+
+**what currently exists?** 
+A mature full-stack SaaS (React + FastAPI + MongoDB). 
+- Frontend: Tailwind (Emerald theme) + Shadcn UI. Dashboard includes system health pills, dependency graph for test plans (zoom/pan, swim-lane layouts), and auto-healing legacy plan UI.
+- Backend: Playwright test execution engine with auto-bootstrap self-healing script, topological test execution (based on ),  runtime for semantic cross-case linkage, AI plan generation, and comprehensive Pytest suites.
+
+**Last working item**: 
+    - Last item agent was working: The agent reviewed the project state, PRD, and proposed a structured plan for the next iteration (Semantic Linkage Phase 2 vs Technical Debt vs QoL improvements). The agent used  to get user approval on priority.
+    - Status: USER VERIFICATION PENDING
+    - Agent Testing Done: N/A
+    - Which testing method agent to use?: NA
+    - User Testing Done: N/A
+
+**All Pending/In progress Issue list**: 
+  Issue 1: N+1 Query in  - P2
+     - Attempted fixes: None. Was flagged by Deployer agent in a previous iteration. The endpoint fetches the last execution per project in a loop.
+     - Next debug checklist: Check  around lines 485-490. Needs optimization via a single MongoDB  aggregation.
+     - Why fix this issue and what will be achieved with the fix?: Prevents backend performance degradation as the number of projects scales.
+     - Status: NOT STARTED
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix?: backend
+
+**In progress Task List**: 
+None active currently.
+
+**Upcoming and Future Tasks**
+  Upcoming Tasks:
+  - Task 1 (P0): Phase 2 of Semantic Linkage: Implement  step action (e.g., , , ,  sources) and enforce auto-skip cascading based on .
+  - Task 2 (P1): Refactor  into separate FastAPI routers (, , , , , , ).
+  - Task 3 (P1): Add Cron schedule input with .
+
+  Future Tasks:
+  - Task 4 (P2): Implement a live kill signal icon next to the  selector when a currently-running execution is owned by another tab/user to prevent duplicate abort clicks.
+  - Task 5 (P2): Implement auto-archive for executions older than 30 days via a daily cron job.
+  - Task 6 (P2): Refactor  (1,200+ lines) into smaller sub-components.
+  - Task 7 (P3): Add an admin dashboard widget showing Top 3 oldest open tickets with priority + age and click-through to the inbox.
+  - Task 8 (P3): Self-hosted toggle on the  page, enabling users to type their domain to dynamically regenerate the YAML CI snippets.
+  - Task 9 (P3): Data migration script to mass-clean the DB backlog of old executions that leaked plaintext passwords.
+  - Task 10 (P3): Add a competitor comparison table on the landing page showing setup steps for chat channel alerts.
+
+**Completed work in this session**
+- Agent read  and formulated a roadmap/priority list. No code changes made yet.
+
+**Earlier issues found/mentioned but not fixed**
+None.
+
+**Known issue recurrence from previous fork**
+  - Issue recurrence in previous fork: N/A
+  - Recurrence count: 0
+  - Status: NOT STARTED
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+Frontend: React, Tailwind CSS (Emerald Theme), Shadcn UI, SVG DOM manipulations (for Dependency Graph).
+Backend: FastAPI, MongoDB (Motor Async), Playwright, Directed Acyclic Graph (DAG) logic for test topological sorting.
+Integrations: Emergent Universal Key (LiteLLM/OpenRouter).
+
+**key DB schema**
+  - :  
+  - :  
+
+**changes in tech stack**
+- Playwright uses a self-healing  wrapper to download chromium to  if it detects it missing in the deployed environment.
+
+**All files of reference**
+- 
+-  
+-  
+-  
+-  
+-  
+- 
+
+**Areas that need refactoring**:
+- : Over 3,200 lines long, carrying massive technical debt. Needs splitting into routers.
+- : Over 1,200 lines, heavily loaded with inline banner components.
+
+**key api endpoints**
+- : Automatically fixes legacy plans.
+- : Cleans up zombie test cases.
+- : Fetches projects (needs N+1 optimization).
+
+**Critical Info for New Agent**
+- **Test Plan Topology:** Test plans do not execute in strict array order. They are topologically sorted by the  based on . 
+- **Variable scoping:** Test cases can share variables via . These resolve to  at runtime.
+- **Server routing structure:** Be extremely careful editing  — multiple routers and middleware blocks exist, and route placement order matters. Highly recommended to handle the refactoring task for this before adding more complexity to it.
+
+**documents and test reports created in this job**
+- None created in this session. Existing reference: .
+
+**Last 10 User Messages and any pending HUMAN messages** 
+- (Pending Human Message) Wait for the user to respond to the  prompt where the agent asked whether to proceed with P0 (Semantic Linkage Phase 2) or P1 (Tech Debt / N+1 Query). 
+
+**Project Health Check:**
+- Broken: None
+- Mocked: None
+
+**3rd Party Integrations**
+- Emergent LLM Key (LiteLLM/OpenRouter - uses Emergent LLM Key)
+- Playwright (E2E browser engine)
+- Resend (Email)
+- GitHub / GitLab / Slack / Discord / MS Teams (Webhooks)
+
+**Testing status**
+- Testing agent used after significant changes: NO
+- Troubleshoot agent used after agent stuck in loop: NO
+- Test files created: None
+- Known regressions: None
+
+**Credentials to test flow:**
+Check .
+Admin:  / 
+User:  / 
+
+**What agent forgot to execute**
+The agent correctly requested user prioritization using  before jumping into the code. Await the human's response to determine the first task of this session.</analysis>

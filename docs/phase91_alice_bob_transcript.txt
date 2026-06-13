@@ -1,0 +1,82 @@
+============================================
+ Phase 9.1 — Alice/Bob org invite flow
+ base: http://localhost:8001
+============================================
+
+[1] Register Alice <alice+1780106016@phase91curl.example.com>
+    token: eyJhbGciOiJIUzI1NiIsInR5...
+
+[2] Register Bob   <bob+1780106016@phase91curl.example.com>
+    token: eyJhbGciOiJIUzI1NiIsInR5...
+
+[3] GET /api/me/orgs (Alice) — should include personal org
+[
+    {
+        "org_id": "org_a866c8601060",
+        "name": "Personal \u2014 Alice",
+        "slug": "personal-alice",
+        "role": "owner"
+    }
+]
+
+[4] POST /api/orgs (Alice) — create shared org 'Acme-1780106016'
+{
+    "id": "org_8ca0cfcb7b6843",
+    "name": "Acme-1780106016",
+    "slug": "acme-1780106016",
+    "kind": "org",
+    "role": "owner"
+}
+
+[5] POST /api/orgs/org_8ca0cfcb7b6843/invites — Alice invites Bob (editor)
+{
+    "id": "inv_136dda0091704a",
+    "org_id": "org_8ca0cfcb7b6843",
+    "email": "bob+1780106016@phase91curl.example.com",
+    "role": "editor",
+    "token": "HFqTU6xJ_ib0jhKTB0pfOhHTkv8i7FgCsEwJ9NbEm2c",
+    "invited_by": "u_b5cc0180c1a14532",
+    "status": "pending",
+    "created_at": "2026-05-30T01:53:44.891422+00:00",
+    "expires_at": "2026-06-06T01:53:44.891434+00:00",
+    "email_sent": false,
+    "email_reason": "RESEND_API_KEY not configured"
+}
+
+[6] POST /api/orgs/invites/<token>/accept — Bob accepts
+{
+    "ok": true,
+    "org_id": "org_8ca0cfcb7b6843",
+    "role": "editor"
+}
+
+[7] Duplicate invite for bob+1780106016@phase91curl.example.com — prior must auto-revoke
+    inv1=inv_84b3c981928a46  inv2=inv_d2e3f5f0129940
+  - inv_d2e3f5f0129940  pending  editor
+  - inv_84b3c981928a46  revoked  viewer
+  - inv_136dda0091704a  accepted  editor
+
+[8] DELETE /api/orgs/org_8ca0cfcb7b6843 (Bob, editor) — must 403
+    http=403
+
+[9] Promote Bob to admin then re-try delete — still 403
+    http=403
+
+[10] DELETE /api/orgs/org_8ca0cfcb7b6843 (Alice, owner) — must 200
+{
+    "ok": true,
+    "archived_at": "2026-05-30T01:53:56.528779+00:00"
+}
+
+[11] Alice tries to delete her personal org — must 403
+    http=403
+
+[12] Alice tries to leave her personal org — must 400
+    http=400
+
+[13] Create shared org, immediately try to leave (sole owner) — must 409
+    http=409
+
+============================================
+ ALL ACCEPTANCE STEPS PASSED
+============================================

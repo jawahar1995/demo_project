@@ -1,0 +1,28 @@
+# User Journey: Failure Triage & Behavioral Self-Healing
+
+## Persona: QA Engineer / Developer
+## Objective: Resolve test failures instantly with zero manual debugging, leveraging AI to distinguish between app bugs and test flakiness, and auto-healing where appropriate.
+
+## Competitive Benchmark
+- **Competitors (Traditional Frameworks)**: A failed test requires the developer to locally reproduce the issue, read cryptic stack traces, and manually update brittle selectors.
+- **Greenlight Advantage**: The platform acts as an autonomous SDET, diagnosing the root cause, auto-healing behavioral changes, and presenting a one-click fix.
+
+## Step-by-Step User Journey
+1. **Failure Notification**: A nightly regression run fails. The QA engineer receives a Slack notification: "❌ `checkout.spec.ts` failed in Nightly Run #402."
+2. **Conversational Triage**: Engineer replies in Slack: "@greenlight why did this fail?"
+3. **Root Cause Analysis**: Greenlight agent analyzes the failure, cross-referencing the test code, console logs, and DOM snapshot. It replies: "The test failed because the 'Submit' button was disabled. This is an app bug: the `/api/inventory` endpoint returned a 500 error."
+4. **Alternative Scenario (Flakiness)**: If it was a UI change (e.g., the button moved to a modal), Greenlight replies: "The UI flow changed. I have auto-healed the test by updating the selector to target the new modal. The test now passes."
+5. **Actionable Resolution**: 
+   - For app bugs: Greenlight provides a pre-filled Jira ticket template with all logs and screenshots attached.
+   - For flakiness/healing: Greenlight presents a side-by-side diff of the old vs. new test code and a "Approve & Merge" button.
+6. **Closure**: Engineer clicks "Approve". The test is updated, and the CI pipeline is re-triggered, now passing.
+
+## System Expectations (Must Work)
+- [ ] **Accurate Root Cause Classification**: The AI must correctly distinguish between an application bug, a test script bug, and environmental flakiness with > 90% accuracy.
+- [ ] **Safe Auto-Healing**: Behavioral healing must never silently pass a test that is actually broken. It must require a confidence score > 85% and present the diff for human approval.
+- [ ] **Rich Context Provision**: Every failure report must include the exact line of code, the DOM snapshot at failure, network HAR file, and a short video clip of the failure moment.
+- [ ] **Seamless Chat Integration**: The Slack/Teams bot must respond to triage queries in under 15 seconds.
+
+## Success Metrics
+- Mean Time To Resolution (MTTR) for test failures: < 5 minutes.
+- Reduction in manual test maintenance hours: > 80%.

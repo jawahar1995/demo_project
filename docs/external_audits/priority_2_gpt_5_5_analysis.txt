@@ -1,0 +1,393 @@
+================================================================================
+GREENLIGHT — IMPLEMENTATION PLAN FOR CRITICAL FIXES
+Generated 2026-05-30 after dual AI review validation
+================================================================================
+
+Each fix includes: WHAT is broken, WHY it matters, WHAT CHANGE to make,
+HOW to test it, and RISK of the fix.
+
+================================================================================
+FIX 1: trigger_execution undefined → Scheduler is dead
+================================================================================
+
+WHAT: server.py:903 calls `await trigger_execution(project_id, trigger=trigger)`
+      but `trigger_execution` is never imported or defined anywhere in backend.
+      The scheduler_loop runs every 30s, finds projects with schedules, and
+      silently NameErrors inside its try/except, abandoning the run.
+
+WHY: Cron-scheduled test execution is a headline platform feature. Users who
+     configure schedules (hourly/daily/weekly) expect their tests to fire.
+     Currently they never do — and nothing surfaces the failure.
+
+ROOT CAUSE: The `runner` closure inside _start_scheduler (server.py ~line 895)
+            references a function that was never written. The actual execution
+            trigger function exists as `dispatcher.trigger_execution` or similar
+            but was never wired in.
+
+WHAT TO CHANGE:
+  1. Find the correct trigger_execution function (likely in dispatcher.py)
+  2. Import it at the top of server.py or inside the scheduler_loop
+  3. Replace the bare call with the proper import
+  4. Add a log line before/after so we can see scheduler fires in logs
+
+EXPECTED IMPORT: from dispatcher import trigger_execution (or similar)
+
+HOW TO TEST:
+  - Manual: Create a project, set schedule="daily", confirm in DB
+  - Add a log.info("Scheduler firing for project X") in the runner closure
+  - Start backend, wait 30s, check logs for "Scheduler firing"
+  - If possible: write a unit test that mocks the scheduler loop and
+    verifies trigger_execution is called with correct project_id and trigger
+
+RISK: Low. The function exists elsewhere, it just needs wiring.
+
+================================================================================
+FIX 2: deepcopy missing import → Data-driven tests crash
+================================================================================
+
+WHAT: runner/step_executor.py line 94 calls `out = deepcopy(case)` but the
+      file has no `from copy import deepcopy` or `import copy`.
+      _apply_dataset() is called for every test case that uses {{var}}
+      dataset placeholders.
+
+WHY: Data-driven testing (parameterized cases with datasets) is a core
+     platform feature. Any plan that uses datasets will crash on the first
+     case with NameError at runtime. This is the main path.
+
+ROOT CAUSE: The import was lost during the test_runner.py → runner/ extraction
+            (Phase 4 carve-out). test_runner.py has the import, but
+            step_executor.py in runner/ does not.
+
+WHAT TO CHANGE:
+  1. Add `from copy import deepcopy` at the top of runner/step_executor.py
+     (after the existing imports, near line 5)
+  2. That's it — one line.
+
+HOW TO TEST:
+  - Create a project with a plan that has a dataset (vars: {user: "test"})
+  - Run the execution
+  - Verify it completes without NameError
+  - Or: write a unit test for _apply_dataset with a simple case
+
+RISK: Zero. Standard library import, no side effects.
+
+================================================================================
+FIX 3: self_heal.py missing imports → Self-heal headline feature broken
+================================================================================
+
+WHAT: runner/self_heal.py is LIVE code (imported by test_runner.py) but its
+      internal functions reference names that aren't imported:
+      - _run_step (from runner/step_executor.py)
+      - _SELECTOR_HEAL_SYSTEM (from runner/step_executor.py)
+      - launch_chromium (from browser_bootstrap)
+      - is_headless (from browser_bootstrap)
+      - _run_case (likely from test_runner or step_executor)
+      - _now_iso (from utils/helpers)
+
+      When the self-heal path fires (test fails → heal attempts), these
+      undefined names cause NameError and the heal silently fails.
+
+WHY: Self-healing is the platform's headline differentiator. If a test fails,
+     the self-heal should try semantic recovery, AI selector repair, and
+     case regeneration. Currently it just crashes silently.
+
+ROOT CAUSE: The self_heal.py module was part of the test_runner.py → runner/
+            extraction but was never fully wired — the functions it calls live
+            in other modules but imports were never added.
+
+WHAT TO CHANGE:
+  1. Add to top of runner/self_heal.py:
+     from runner.step_executor import _run_step, _SELECTOR_HEAL_SYSTEM
+     from browser_bootstrap import launch_chromium, is_headless
+     from utils.helpers import now_iso as _now_iso
+  2. Verify _run_case exists (may need to import from test_runner or add
+     to step_executor)
+  3. Check if _run_case is actually called in self_heal or just referenced
+     in a comment
+
+HOW TO TEST:
+  - Create a test case designed to fail (wrong selector)
+  - Run execution with self_heal_enabled=true
+  - Verify self-heal path executes without NameError
+  - Check logs for self-heal attempt messages
+  - The heal may not succeed (semantic recovery is complex) but it should
+    at least ATTEMPT without crashing
+
+RISK: Medium. Need to verify the imports resolve correctly and don't create
+      circular dependencies. step_executor and self_heal are in the same
+      package so direct imports should be safe.
+
+================================================================================
+FIX 4: Global settings writable by any authenticated user
+================================================================================
+
+WHAT: routes/settings.py has NO admin guard. All endpoints accept any
+      authenticated user:
+      - PUT /settings → change OpenRouter key, model, Resend key, digest
+      - DELETE /settings/openrouter-key → wipe the platform API key
+      - DELETE /settings/resend-key → wipe the email API key
+
+WHY: A malicious or careless user can change the AI model to a deprecated
+     one, switch the OpenRouter key to consume someone else's credits, or
+     disable email digests for everyone. This is a multi-tenant platform
+     vulnerability.
+
+ROOT CAUSE: The settings router was written before RBAC was implemented,
+            or the RBAC wasn't applied to settings endpoints.
+
+WHAT TO CHANGE:
+  1. Import require_admin from routes/dependencies (it exists but isn't used)
+  2. Add dependency=Depends(require_admin) to PUT /settings, DELETE/openrouter-key,
+     DELETE/resend-key
+  3. GET /settings can remain accessible (masked keys) but PUT/DELETE need admin
+  4. Consider: should settings be per-org instead of global? If multi-tenant
+     is the goal, settings should move to org scope. For now, admin-only
+     is the minimum fix.
+
+HOW TO TEST:
+  - Register as a normal user, try PUT /settings → should get 403
+  - Register as admin user, try PUT /settings → should succeed
+  - Same for DELETE endpoints
+  - Write integration test: test_settings_admin_only
+
+RISK: Low. require_admin dependency already exists in the codebase.
+      Just needs wiring.
+
+================================================================================
+FIX 5: SSE/screenshots/VNC streams lack auth → Execution data leak
+================================================================================
+
+WHAT: These endpoints skip authentication entirely:
+      - GET /api/executions/{id}/events (SSE stream)
+      - GET /api/executions/{id}/events-history (JSON history)
+      - WS /ws/screenshots/{execution_id} (WebSocket screenshots)
+      - WS /ws/vnc/{execution_id} (WebSocket VNC bridge)
+
+WHY: Any user who knows or guesses an execution_id (UUID) can watch live
+     test executions, view screenshots, and access browser VNC. Execution
+     IDs may leak in URLs, logs, or error messages.
+
+NOTE: /api/executions/{id}/timeline DOES have RBAC (resolve_project_for_user).
+      The execution REST endpoints (GET, POST, export, etc.) have RBAC via
+      _exec_access(). Only the SSE and WebSocket endpoints are unprotected.
+
+ROOT CAUSE: SSE and WebSocket endpoints can't easily use FastAPI's Depends()
+            for auth because SSE is a streaming response and WebSocket
+            requires accept() before other operations.
+
+WHAT TO CHANGE:
+  1. For SSE endpoints (/events, /events-history):
+     - Accept a ?token= query parameter
+     - Validate the token before returning the SSE stream
+     - The frontend should append the session token to SSE URLs
+  2. For WebSocket endpoints (/ws/screenshots, /ws/vnc):
+     - Accept a ?token= query parameter on WebSocket connect
+     - Validate before calling websocket.accept()
+     - Or use a short-lived signed stream token
+  3. Alternative: generate per-execution stream tokens stored in DB
+     that expire after execution completes
+
+HOW TO TEST:
+  - Try accessing /api/executions/{id}/events without authentication → 401
+  - Try with a valid token but wrong project → 403
+  - Try with valid token and correct project → stream starts
+  - WebSocket: try connecting without token → connection rejected
+  - WebSocket: connect with valid token → frames stream
+
+RISK: Medium-High. SSE/WebSocket auth is trickier than REST. Need to ensure
+      the frontend properly passes tokens. Browser EventSource doesn't
+      support custom headers, so query parameter tokens are the only option.
+      Also need to handle token expiration during long-running streams.
+
+================================================================================
+FIX 6: Template picker mismatch → Templates never render
+================================================================================
+
+WHAT: Backend returns {"templates": [...]} (object with templates array)
+      Frontend does setTemplates(d || []) which sets templates to the object
+      Then checks templates.length (undefined) and templates.map (not a function)
+      Result: template picker never shows any templates
+
+WHY: Starter templates are a strong onboarding feature — new users see
+     pre-built test templates for common app patterns. Currently blank.
+
+ROOT CAUSE: Backend wraps in {"templates": ...} for consistency with other
+            list endpoints. Frontend was written expecting a bare array.
+
+WHAT TO CHANGE:
+  ONE-LINE FIX in Projects.jsx ~line 109:
+    .then((d) => setTemplates(d.templates || d || []))
+  This handles both shapes (object with .templates key or bare array).
+
+HOW TO TEST:
+  - Open the create project dialog
+  - Verify template picker dropdown shows templates
+  - Select a template, verify it populates project fields
+  - Check browser console for no "templates.map is not a function" errors
+
+RISK: Zero. One-line defensive fix.
+
+================================================================================
+FIX 7: SSO buttons on login → Show but don't work
+================================================================================
+
+WHAT: Login page shows Google and GitHub SSO buttons.
+      - /api/auth/sso/providers → 404 (no route exists)
+      - /api/auth/sso/github/start → 404 (no route exists)
+      - /api/auth/sso/google/start → exists but returns config status only
+
+WHY: Product Hunt visitors who try Google/GitHub sign-in get a broken
+     experience. First-impression conversion loss.
+
+ROOT CAUSE: SSO was partially implemented (Google OAuth backend exists in
+            sso.py) but the route wiring and provider discovery was never
+            completed.
+
+WHAT TO CHANGE — TWO OPTIONS:
+  Option A (quick fix — hide): Remove SSO buttons from login page until
+    SSO is fully implemented. Add conditional rendering that checks if
+    any SSO provider is configured.
+  Option B (full fix): 
+    1. Add /auth/sso/providers route that returns configured providers
+    2. Add /auth/sso/github/start route
+    3. Complete Google OAuth flow (redirect → callback → session)
+    4. Implement GitHub OAuth flow
+    5. Wire frontend to call /auth/sso/providers on mount
+
+  RECOMMENDATION: Start with Option A (hide buttons) for launch, queue
+  Option B as post-launch enhancement.
+
+HOW TO TEST (Option A):
+  - Visit login page → no SSO buttons visible
+  - Set GOOGLE_CLIENT_ID in env → Google button appears
+  - Set GITHUB_CLIENT_ID in env → GitHub button appears
+
+RISK: Low for Option A. Medium for Option B (OAuth flows have security
+      implications, need CSRF state protection, redirect URI validation).
+
+================================================================================
+FIX 8: SSRF risk → No server-side URL validation
+================================================================================
+
+WHAT: ProjectIn.url is just `str` with no validation. The backend browser
+      and crawler will navigate to any URL. An attacker can point the
+      Playwright browser at:
+      - http://localhost:6379/ (internal Redis)
+      - http://169.254.169.254/latest/meta-data/ (AWS metadata)
+      - file:///etc/passwd
+      - http://internal-service:8080/admin
+
+WHY: Running a headless browser that can be directed to internal URLs is
+     a classic SSRF vector. Greenlight's browser executes JavaScript and
+     can interact with internal services.
+
+ROOT CAUSE: URL validation was expected to happen in frontend only.
+
+WHAT TO CHANGE:
+  1. Add server-side URL validation in the project creation/update flow
+  2. Create a validate_url() function that:
+     - Ensures http:// or https:// scheme only
+     - Resolves DNS and blocks private/localhost/link-local IPs
+     - Blocks file://, ftp://, and other schemes
+     - Blocks known metadata endpoints (169.254.169.254)
+  3. Apply to: ProjectIn.url, journey_crawler target URLs, and any
+     user-supplied URL that the browser navigates to
+  4. Also validate redirect targets during crawl execution
+  5. Make this configurable: allow private IPs in dev mode, block in prod
+
+HOW TO TEST:
+  - Try creating a project with http://localhost:3000 → 400 validation error
+  - Try http://169.254.169.254/latest/meta-data/ → 400 validation error
+  - Try file:///etc/passwd → 400 validation error
+  - Try https://example.com → 200 success
+  - Write a unit test for validate_url() with various inputs
+
+RISK: Medium. Be careful not to block legitimate use cases (users testing
+      localhost in dev, staging environments on private IPs). Need an
+      escape hatch via config.
+
+================================================================================
+FIX 9: Narrow the 319 broad excepts hiding bugs
+================================================================================
+
+WHAT: 319 instances of `except Exception: pass` or `except Exception: pass #noqa`
+      across the backend. These swallow ALL errors including NameError,
+      ImportError, AttributeError — making runtime bugs invisible.
+
+WHY: The 7+ undefined-name bugs in this audit exist ONLY because broad
+     excepts hide them. The scheduler, self-heal, and index creation
+     bugs would have been caught immediately if the except blocks logged
+     the error.
+
+ROOT CAUSE: Defensive coding pattern accumulated over time. Some are
+            legitimate (startup sequence should not crash on missing index)
+            but most should at minimum log the error.
+
+WHAT TO CHANGE:
+  1. Audit the ~319 broad excepts. Categorize into:
+     - STARTUP: should log and continue (index creation, migrations)
+     - RUNTIME: should log and re-raise or propagate (test execution)
+     - DISPOSABLE: truly expected to fail sometimes (cleanup)
+  2. Minimum fix: change `except Exception: pass` to:
+     except Exception as e:
+         logger.warning("Suppressed error in [context]: %s", e, exc_info=True)
+  3. For test execution paths: narrow to specific exceptions
+     (PlaywrightTimeout, PlaywrightError) and re-raise unexpected ones
+  4. Priority targets: server.py startup, test_runner.py, self_heal.py,
+     journey_crawler.py
+
+HOW TO TEST:
+  - Run existing test suite → all tests still pass
+  - Check logs for any newly-surfaced warnings
+  - Verify no new failures from exceptions that were previously swallowed
+    but are actually harmless
+
+RISK: Medium. Some of these broad excepts may be hiding real-but-acceptable
+      failures. Narrowing them will surface warnings in logs but shouldn't
+      break functionality. Do this incrementally, not all at once.
+
+================================================================================
+FIX 10: CORS dangerous fallback → Credentialed requests from any origin
+================================================================================
+
+WHAT: When CORS_ORIGINS is unset or "*", the code falls back to:
+      allow_origin_regex=r"https?://.*" with allow_credentials=True
+      This means any website can make credentialed requests (cookies sent).
+
+WHY: In production, this could allow cross-origin attacks. The session
+     cookie would be sent to any origin making requests to Greenlight.
+
+ROOT CAUSE: The fallback was added for development convenience but is
+            dangerous in production.
+
+WHAT TO CHANGE:
+  1. In production mode, if CORS_ORIGINS is unset, use an empty list
+     (no origins) instead of the regex wildcard
+  2. Require explicit CORS_ORIGINS env var in production
+  3. Keep the permissive regex only for development mode
+  4. Add a startup check: if PRODUCTION=true and CORS_ORIGINS is wildcard,
+     log an error and refuse to start
+
+HOW TO TEST:
+  - Set CORS_ORIGINS=https://myapp.com → only that origin works
+  - Set CORS_ORIGINS unset in production → no cross-origin requests allowed
+  - Verify localhost development still works with permissive CORS
+
+RISK: Low for the fix, but production deployment must set CORS_ORIGINS
+      explicitly before this change goes live.
+
+================================================================================
+
+PRIORITY ORDER FOR IMPLEMENTATION:
+  1. FIX 1 (trigger_execution) — one function call, high impact
+  2. FIX 2 (deepcopy import) — one line, high impact
+  3. FIX 3 (self_heal imports) — several lines, high impact  
+  4. FIX 4 (settings admin guard) — security, medium effort
+  5. FIX 6 (template picker) — one line, high UX impact
+  6. FIX 5 (SSE/WS auth) — complex but important for launch
+  7. FIX 8 (SSRF validation) — security, medium effort
+  8. FIX 10 (CORS hardening) — security, low effort
+  9. FIX 7 (SSO buttons) — hide until ready
+  10. FIX 9 (narrow excepts) — ongoing, incremental
+
+================================================================================

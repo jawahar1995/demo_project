@@ -1,0 +1,26 @@
+# User Journey: CI/CD Integration & Parallel Execution
+
+## Persona: SDET / DevOps Engineer
+## Objective: Seamlessly integrate Greenlight tests into the existing CI/CD pipeline with predictive test selection to minimize build times.
+
+## Competitive Benchmark
+- **Competitors (Katalon/Selenium Grid)**: Require complex YAML configuration, managing browser binaries, and often run the entire test suite sequentially, bloating CI times.
+- **Greenlight Advantage**: One-click CI/CD integration with AI-driven predictive test selection, running only impacted tests in parallel across a managed cloud grid.
+
+## Step-by-Step User Journey
+1. **Integration Setup**: SDET runs a single CLI command (`greenlight init-ci --provider github-actions`) in the project root. Greenlight auto-generates the optimized workflow YAML file.
+2. **PR Trigger**: A developer opens a Pull Request modifying `src/checkout.ts`.
+3. **Predictive Analysis**: Greenlight agent analyzes the Git diff, consults its test dependency graph, and determines that only `checkout.spec.ts` and `payment.spec.ts` are impacted.
+4. **Parallel Execution**: Greenlight spins up ephemeral cloud containers, executing the 2 impacted tests in parallel across Chrome, Firefox, and Safari simultaneously.
+5. **Status Reporting**: Within 60 seconds, Greenlight posts a status check on the GitHub PR: "✅ 2/2 tests passed. 48 tests skipped (unimpacted). Flakiness score: 0%."
+6. **Artifact Storage**: Test videos, logs, and network traces are automatically attached to the PR as downloadable artifacts or inline comments.
+
+## System Expectations (Must Work)
+- [ ] **Zero-Config CI Generation**: The generated CI YAML must be production-ready, including caching for dependencies and proper secret management.
+- [ ] **Accurate Impact Analysis**: The predictive engine must have a 0% false-negative rate (it must never skip a test that would actually fail due to the code change).
+- [ ] **Ephemeral Environment Reliability**: Cloud containers must spin up, execute, and tear down reliably without "noisy neighbor" performance degradation.
+- [ ] **Fast Feedback Loop**: The total time from PR trigger to Greenlight status update must be under 2 minutes for small test subsets.
+
+## Success Metrics
+- CI pipeline time reduction: > 70% compared to full suite runs.
+- CI integration setup time: < 2 minutes.

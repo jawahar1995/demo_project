@@ -1,0 +1,87 @@
+# Source Code Gap Analysis: User Journey Coverage
+
+This document maps the existing backend source code to the defined user journeys, identifying what is comprehensively covered, what is partially implemented, and what is completely missing and requires new development.
+
+## ✅ Comprehensively Covered (Ready for Refinement)
+
+1. **Onboarding & Zero-to-Test Creation**
+   - **Code**: `journey_crawler.py`, `nl_case_generator.py`
+   - **Status**: Strong. The multi-surface journey crawler with auto-signup pass and natural language case generation provides a solid foundation for sub-5-minute test creation.
+
+2. **Failure Triage & Behavioral Self-Healing**
+   - **Code**: `semantic_locator.py`
+   - **Status**: Strong. The intent-based A11y tree resolution, confidence scoring, and fallback mechanisms provide excellent self-healing capabilities without relying solely on LLM regeneration.
+
+3. **Cross-Environment & Visual Validation**
+   - **Code**: `visual_assertions.py`
+   - **Status**: Strong. Heuristic layout checks (overlap, viewport, text overflow) and pixel-level visual diffing (`check_visual_diff`) are well-implemented.
+
+4. **Accessibility (a11y) & Compliance Auditing**
+   - **Code**: `accessibility_audit.py`
+   - **Status**: Strong. Native Playwright accessibility snapshot checks for missing labels, heading hierarchy, and heuristic contrast are lightweight and effective.
+
+5. **API & Backend Testing Integration**
+   - **Code**: `api_step_runner.py`, `api_clustering.py`, `swagger_recipes.py`
+   - **Status**: Strong. Dedicated modules for API execution, clustering, and Swagger/OpenAPI integration exist.
+
+## ⚠️ Partially Implemented (Needs Enhancement)
+
+6. **CI/CD Integration & Parallel Execution**
+   - **Code**: `test_runner.py`, `plan_orchestrator.py`, `github_service.py`
+   - **Gap**: Basic execution and GitHub integration exist, but **Predictive Test Selection** (running only impacted tests based on git diff) is not yet implemented in the runner.
+
+7. **Test Data Management & Synthetic Generation**
+   - **Code**: `datasets_service.py`, `journey_crawler.py` (auto-signup creds)
+   - **Gap**: Basic env var management and auto-signup credential persistence exist, but dynamic, schema-aware synthetic data generation during test execution is missing.
+
+8. **Collaborative Test Review & Team Workflow**
+   - **Code**: `github_service.py`, `rbac.py`, `sso.py`
+   - **Gap**: Auth and basic GitHub service hooks exist, but the "AI-assisted PR comment resolution" and dual-view (business/technical) test representation are not yet built.
+
+9. **Reporting & Stakeholder Visibility**
+   - **Code**: `notify_service.py`, `digest_service.py`, `pdf_report.py`
+   - **Gap**: Basic notifications and PDF reports exist, but the AI-generated "Release Readiness Score" and business-contextualized executive summaries are missing.
+
+## ❌ Missing / Not Implemented (Requires New Development)
+
+*Note: Detailed user journey blueprints for all of these already exist in `analysis/user-journeys/`.*
+
+10. **Mobile & Native App Testing Workflow**
+    - **Code**: `mobile/` directory is currently empty (only contains `.env.example`).
+    - **Gap**: No Appium, Maestro, or mobile emulator integration. No mobile-specific semantic locator adaptations.
+
+11. **Performance Budget & Core Web Vitals Validation**
+    - **Code**: `journey_crawler.py` captures basic `duration_ms` for API endpoints, but no enforcement.
+    - **Gap**: No integration with Lighthouse CI, Web Vitals (LCP, INP, CLS) capture during test execution, or performance budget failure gates.
+
+12. **Automated Security & Vulnerability Scanning in QA (DevSecOps)**
+    - **Code**: None.
+    - **Gap**: No harmless security payload injection (e.g., XSS tokens), no network response inspection for missing security headers or PII leakage during functional runs.
+
+13. **Omnichannel & Cross-Platform End-to-End Orchestration**
+    - **Code**: None.
+    - **Gap**: No mechanism to coordinate state (e.g., OTPs, session tokens) across a web browser context, a mobile emulator context, and an email/SMS inbox simulator simultaneously.
+
+14. **Third-Party Integration & Webhook Validation**
+    - **Code**: None.
+    - **Gap**: No ephemeral webhook catcher provisioning, no AI-driven simulation of third-party callbacks (e.g., Stripe, Twilio) to test application reactions.
+
+---
+
+## Recommended Next Steps for Implementation
+
+To make Greenlight the definitive killer platform, prioritize building the **Missing** features in this order, as they represent the largest competitive moats:
+
+1. **Phase 1: Performance & Security (High ROI, Low Friction)**
+   - Add Core Web Vitals capture to `test_runner.py`.
+   - Implement harmless XSS/PII payload injection in `action_registry.py` or a new `security_scanner.py`.
+
+2. **Phase 2: Third-Party & Omnichannel (High Differentiation)**
+   - Build an ephemeral webhook service (`webhook_catcher.py`) to mock Stripe/Twilio.
+   - Extend `test_runner.py` to support multi-context state sharing (Web + Email/SMS).
+
+3. **Phase 3: Mobile & Advanced CI (Ecosystem Expansion)**
+   - Populate the `mobile/` directory with a Maestro or Appium wrapper that reuses `semantic_locator.py` logic.
+   - Implement git-diff-based predictive test selection in `plan_orchestrator.py`.
+
+All missing features already have detailed, AI-ready user journey and test case blueprints in the `analysis/user-journeys/` directory to guide their implementation.

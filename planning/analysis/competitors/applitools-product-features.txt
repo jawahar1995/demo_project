@@ -1,0 +1,32 @@
+# Competitor Analysis: Applitools
+
+## Overview & Target Audience
+Applitools is the market leader in Visual AI testing. It targets teams where UI/UX fidelity is critical (e.g., e-commerce, banking, media), ensuring that functional tests don't miss visual regressions that break the user experience.
+
+## Core Product Features (Ordered by Priority)
+
+### High Priority (Core Differentiators)
+1. **Visual AI Engine**: Uses machine learning to mimic the human eye and brain. It ignores insignificant rendering differences (e.g., 1px shifts, anti-aliasing, minor font rendering changes) but catches meaningful layout breaks, missing images, or overlapping text.
+2. **Ultrafast Test Grid**: A unique architecture that renders the DOM locally and sends lightweight snapshots to the Applitools cloud, making visual test execution up to 30x faster than traditional screenshot-based tools.
+3. **Functional Testing Integration**: While known for visual testing, it now offers full functional test authoring and execution, acting as a complete end-to-end platform.
+
+### Medium Priority (Supporting Features)
+4. **Auto-Maintenance (AI-Assisted Baseline Management)**: When a legitimate UI change occurs, the AI groups similar changes across hundreds of tests, allowing the user to approve all related baselines with a single click.
+5. **Cross-Browser/Viewport Coverage**: Automatically captures and compares visual states across dozens of browser/OS/viewport combinations from a single test script.
+6. **Accessibility Testing**: Built-in checks for WCAG compliance, flagging contrast issues and missing ARIA labels during visual scans.
+
+## Detailed User Workflow
+1. **Integration**: User adds the Applitools SDK to their existing Selenium, Playwright, or Cypress test suite (or uses the Applitools native recorder).
+2. **Baseline Creation**: User runs the test with `eyes.checkWindow()`. Applitools captures the visual state and DOM, marking it as the "Approved Baseline".
+3. **Regression Execution**: On subsequent CI runs, the Ultrafast Grid renders the page in multiple environments and sends snapshots to the cloud.
+4. **AI Analysis**: The Visual AI compares new snapshots against the baseline, applying "ignore regions" for dynamic content (e.g., ads, timestamps).
+5. **Triage**: The user opens the Applitools dashboard, sees a side-by-side diff of any failures, and clicks "Approve" to update the baseline or "Reject" to file a bug.
+
+## Competitive Advantages (Why they are the best)
+- **Unmatched Visual Accuracy**: The AI engine drastically reduces false positives compared to traditional pixel-by-pixel diffing tools.
+- **Performance**: The Ultrafast Grid solves the historical problem of visual testing being too slow for modern CI/CD pipelines.
+
+## Weaknesses / Gaps (Opportunities for makerbay-qabot)
+- **Cost**: Applitools is a premium, enterprise-grade tool with pricing that scales aggressively with the number of checkpoints.
+- **Functional Test Authoring**: While it has functional capabilities, its core strength remains visual validation; its native test authoring is less flexible than dedicated functional tools.
+- **Agent Autonomy**: Does not feature an autonomous AI agent that can independently explore the app and generate test scenarios from scratch.

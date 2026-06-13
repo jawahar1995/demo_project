@@ -1,0 +1,39 @@
+# Test Plan: Visual AI Regression Testing
+
+## Test Group: Baseline Management & Capture
+**Objective**: Verify the agent can accurately capture, store, and manage visual baselines across different environments.
+
+### Test Cases
+- **TC-VR-001 (High)**: Initial Baseline Creation
+  - **Steps**: Run a new visual test against a stable page.
+  - **Expected Result**: Agent captures a full-page screenshot and DOM snapshot, storing it as the "Approved Baseline" with metadata (viewport, browser, OS).
+- **TC-VR-002 (High)**: Cross-Viewport Baseline Isolation
+  - **Steps**: Run the same visual test at 1920x1080 and 375x667 (mobile).
+  - **Expected Result**: Agent maintains two distinct, independent baselines. A change in the mobile layout does not flag the desktop baseline as a regression.
+
+## Test Group: AI Diff Analysis & Triage
+**Objective**: Verify the Visual AI can distinguish between meaningful regressions and acceptable dynamic changes.
+
+### Test Cases
+- **TC-VR-003 (Critical)**: Meaningful Regression Detection
+  - **Steps**: Intentionally change the background color of the main header or hide a critical CTA button. Run the test.
+  - **Expected Result**: Agent flags a visual regression, generates a side-by-side diff image highlighting the changed region, and fails the test.
+- **TC-VR-004 (Critical)**: Dynamic Content Ignorance
+  - **Steps**: The page contains a live clock, a random ad banner, or a user avatar. Run the test multiple times.
+  - **Expected Result**: Agent recognizes these as dynamic regions (via configured ignore masks or AI pattern recognition) and the test passes without false positives.
+- **TC-VR-005 (Medium)**: Minor Rendering Differences
+  - **Steps**: Run the test on two slightly different browser versions where anti-aliasing or font rendering differs by 1-2 pixels.
+  - **Expected Result**: Visual AI ignores the sub-pixel rendering differences and passes the test, unlike traditional pixel-matching tools.
+
+## Test Group: Resolution & Workflow
+**Objective**: Verify the user can efficiently review and resolve visual discrepancies.
+
+### Test Cases
+- **TC-VR-006 (High)**: Baseline Approval
+  - **Steps**: A legitimate UI redesign causes visual diffs. User reviews the diff in the dashboard.
+  - **Expected Result**: User clicks "Approve", and the new screenshots become the baseline for all future runs. The agent groups similar changes across multiple tests for bulk approval.
+
+## Architecture & Design Evaluation Checkpoints
+- [ ] **Storage Efficiency**: Are we storing full images or optimized snapshots/DOM representations? How does the storage cost scale with hundreds of tests and multiple viewports?
+- [ ] **Ignore Region Configuration**: Is the mechanism for defining dynamic/ignored regions flexible? (e.g., CSS selectors, regex patterns, or AI-detected changing text).
+- [ ] **Integration**: Can the visual diffing engine be easily plugged into existing Playwright/Cypress test runners, or is it a completely isolated silo?

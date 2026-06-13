@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "{{MICROSOFT_APP_ID}}",
+  "developer": {
+    "name": "Greenlight",
+    "websiteUrl": "https://{{PUBLIC_HOST}}",
+    "privacyUrl": "https://{{PUBLIC_HOST}}/privacy",
+    "termsOfUseUrl": "https://{{PUBLIC_HOST}}/terms"
+  },
+  "name": {
+    "short": "Greenlight",
+    "full": "Greenlight QA agent"
+  },
+  "description": {
+    "short": "AI QA agent — status, reports, and approved test runs from chat.",
+    "full": "Chat with Greenlight from Teams: ask for run status and release-ready reports, approve test runs and change-driven testing of PRs/commits with one tap, and get the result posted back into the same thread when the run finishes. The agent proposes, you approve — nothing executes without your explicit OK, and every action is audited."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#10B981",
+  "bots": [
+    {
+      "botId": "{{MICROSOFT_APP_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            { "title": "help", "description": "What the agent can do" },
+            { "title": "status", "description": "Latest run status for a project" },
+            { "title": "report", "description": "Release-ready readout of the last run" },
+            { "title": "run", "description": "Propose a test run (you approve)" },
+            { "title": "test pr 42", "description": "Analyze + test a pull request's changes" },
+            { "title": "projects", "description": "List projects you can access" }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["{{PUBLIC_HOST}}"]
+}

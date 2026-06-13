@@ -1,0 +1,29 @@
+# Next-Gen Feature: Behavioral Self-Healing (Intent Healing)
+
+## Objective
+Go beyond simple selector replacement. When a test fails due to UI flow changes, the AI agent understands the *intent* of the test, autonomously explores the new UI, and rewrites the workflow logic to match the new reality.
+
+## User Journey
+1. **Failure**: A test fails because "Clicking 'Submit' no longer redirects to `/success`, it now opens a success modal."
+2. **Intent Extraction**: Agent reads the test name/description: "Verify successful form submission."
+3. **Autonomous Exploration**: Agent pauses the failed test, takes a DOM snapshot, and uses an LLM to identify elements matching the intent (e.g., finds a modal with "Success" text and a "Close" button).
+4. **Healing & Validation**: Agent rewrites the test steps to `click('Submit')` -> `waitForSelector('.success-modal')` -> `assertVisible('.success-modal')`. It re-runs the modified steps.
+5. **Approval**: If successful, the agent proposes a PR with the updated test logic and a summary of the UI change.
+
+## Test Groups & Cases
+
+### Test Group: Intent Recognition & Flow Adaptation
+- **TC-BH-001 (Critical)**: Page-to-Modal Flow Adaptation
+  - **Pre-condition**: Existing test expects a page redirect after form submission.
+  - **Steps**: Change the app to show a modal instead of redirecting. Run the old test.
+  - **Expected Result**: Agent detects the redirect failure, finds the modal, updates the assertion, passes the test, and logs the behavioral change.
+- **TC-BH-002 (High)**: Multi-Step Re-routing
+  - **Pre-condition**: Test flow is A -> B -> C.
+  - **Steps**: Remove step B from the app (e.g., a confirmation page is skipped). Run the test.
+  - **Expected Result**: Agent recognizes the missing intermediate state, adapts the flow to A -> C, and successfully completes the test.
+
+## AI Implementation Guidance (Prompt for Builder Agent)
+- **Architecture**: Implement a "Healing Agent" loop triggered only on `ElementNotVisible` or `Timeout` errors.
+- **Context Window**: Feed the agent: (1) Original test code, (2) Test name/description (intent), (3) Current DOM snapshot, (4) Screenshot of the failure point.
+- **Prompt Strategy**: "The test '[Test Name]' failed at step '[Step]'. The intended outcome was '[Expected Outcome]'. Analyze the provided DOM snapshot. Propose up to 3 alternative action sequences to achieve this outcome. Execute the highest-confidence sequence."
+- **Safety**: Require a confidence score > 85% before auto-committing the healed test. Otherwise, flag for human review.

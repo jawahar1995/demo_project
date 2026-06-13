@@ -1,0 +1,28 @@
+# Next-Gen Feature: Predictive Test Selection & Flakiness Forecasting
+
+## Objective
+Reduce CI/CD execution time by 80% and eliminate flaky test noise by using AI to predict test failures based on code changes and historical execution patterns.
+
+## User Journey
+1. **Trigger**: Developer opens a Pull Request or pushes a commit.
+2. **Analysis**: Greenlight agent analyzes the Git diff and maps changed files to the test dependency graph.
+3. **Forecasting**: Agent calculates a "Flakiness Score" (0-100) for impacted tests based on historical variance in execution time and pass/fail rates.
+4. **Execution**: Agent dynamically generates a minimal, high-value test suite (e.g., running only 5% of total tests) and quarantines highly flaky tests.
+5. **Reporting**: Dashboard shows: "Ran 12/250 tests. Predicted 99% coverage for changed modules. 2 flaky tests quarantined."
+
+## Test Groups & Cases
+
+### Test Group: Dependency Mapping & Selection
+- **TC-PRED-001 (Critical)**: Git Diff to Test Mapping
+  - **Pre-condition**: A test suite with a known dependency graph (e.g., `src/auth.ts` maps to `auth.spec.ts`).
+  - **Steps**: Modify `src/auth.ts`. Trigger Greenlight predictive run.
+  - **Expected Result**: Agent identifies and executes *only* `auth.spec.ts` and its direct dependents, skipping unrelated tests.
+- **TC-PRED-002 (High)**: Flakiness Scoring Accuracy
+  - **Pre-condition**: Historical data shows `test_A` fails 30% of the time with no code changes.
+  - **Steps**: Trigger a run including `test_A`.
+  - **Expected Result**: Agent flags `test_A` with a Flakiness Score > 80 and automatically quarantines it, notifying the user.
+
+## AI Implementation Guidance (Prompt for Builder Agent)
+- **Data Structure**: Implement a directed acyclic graph (DAG) mapping source files to test files. Update this graph on every successful CI run.
+- **ML Model**: Train a lightweight classification model (e.g., Random Forest or XGBoost) using features: `historical_fail_rate`, `execution_time_variance`, `lines_of_code_changed`, `file_depth`.
+- **Tooling**: Use `git diff --name-only` to feed changed files into the dependency graph resolver. Output a JSON array of test paths to execute.

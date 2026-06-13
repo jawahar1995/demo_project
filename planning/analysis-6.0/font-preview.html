@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenlight Font Preview</title>
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --panel: #ffffff;
+      --ink: #18201c;
+      --muted: #607064;
+      --line: #dfe5de;
+      --accent: #0f8a5f;
+      --accent-dark: #076647;
+      --warn: #a45b12;
+      --soft: #eef6f1;
+      --code: #26332d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page {
+      width: min(1260px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .legend {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 290px;
+    }
+    .option {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      margin-top: 20px;
+    }
+    .option-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 20px;
+    }
+    .option-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .option-title h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .option-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .font-stack {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      color: var(--code);
+      background: #f2f4f2;
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+    .sample {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+    .left, .right { display: grid; gap: 18px; }
+    .mock {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .mock-nav {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding: 0 18px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+    }
+    .mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,0.12);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .button {
+      border: 1px solid var(--line);
+      background: #fff;
+      min-height: 34px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .hero {
+      padding: 34px 28px;
+      min-height: 260px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      background:
+        linear-gradient(120deg, rgba(15,138,95,0.10), rgba(15,138,95,0.02)),
+        #fff;
+    }
+    .eyebrow {
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero h3 {
+      margin: 0;
+      max-width: 620px;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .form-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .form-card h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .form-card p {
+      margin: -8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .field { display: grid; gap: 7px; }
+    label {
+      font-size: 12px;
+      color: #3c4a42;
+      font-weight: 680;
+    }
+    input, select {
+      height: 38px;
+      border: 1px solid #cfd8d1;
+      background: #fff;
+      padding: 0 11px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+    .dashboard {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      background: #fbfcfb;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 3px;
+    }
+    .tab {
+      padding: 6px 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tab.active {
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .table {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 110px 88px;
+      gap: 12px;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .row.head {
+      min-height: 34px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      background: #f5f7f5;
+    }
+    .row:last-child { border-bottom: 0; }
+    .status {
+      width: max-content;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 760;
+      background: var(--soft);
+      color: var(--accent-dark);
+      border: 1px solid #cde2d6;
+    }
+    .changelog {
+      padding: 22px;
+      display: grid;
+      gap: 13px;
+    }
+    .changelog h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .change-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      display: grid;
+      gap: 4px;
+    }
+    .change-item strong {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .change-item span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #f1f4f2;
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      color: var(--code);
+    }
+
+    .set-a {
+      --display: "Inter Tight", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    .set-b {
+      --display: Sora, Manrope, "Aptos Display", ui-sans-serif, system-ui, sans-serif;
+      --body: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --ui: Manrope, Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    .set-c {
+      --display: "Plus Jakarta Sans", Manrope, ui-sans-serif, system-ui, sans-serif;
+      --body: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+      --ui: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+      --mono: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    .set-d {
+      --display: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --body: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --ui: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    .set-e {
+      --display: "Instrument Sans", "Aptos Display", ui-sans-serif, system-ui, sans-serif;
+      --body: "Public Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+      --ui: "Public Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    }
+
+    .option h2,
+    .hero h3,
+    .form-card h3,
+    .changelog h3 {
+      font-family: var(--display);
+      font-weight: 780;
+    }
+    .option,
+    .option input,
+    .option select {
+      font-family: var(--body);
+    }
+    .option .mock-nav,
+    .option label,
+    .option .button,
+    .option .row,
+    .option .tabs,
+    .option .status {
+      font-family: var(--ui);
+    }
+
+    @media (max-width: 920px) {
+      .intro, .sample { grid-template-columns: 1fr; }
+      .option-header { align-items: flex-start; flex-direction: column; }
+      .font-stack { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Greenlight Font Preview</h1>
+        <p>Compare typography for marketing, auth screens, changelog content, and the product UI. These are preview stacks: if a font is not installed locally, your browser will fall back to the next available font in the stack.</p>
+      </div>
+      <div class="legend">
+        Suggested roles: display for marketing headlines, body for articles and auth copy, UI for nav/buttons/forms/tables, mono for logs and tokens.
+      </div>
+    </div>
+
+    <section class="option set-a">
+      <div class="option-header">
+        <div class="option-title">
+          <h2>Option A: Calm Operator</h2>
+          <span>Most consistent with the current product. Clean, dense, reliable.</span>
+        </div>
+        <div class="font-stack">Display: Inter Tight · Body/UI: Inter · Mono: JetBrains Mono</div>
+      </div>
+      <div class="sample">
+        <div class="left">
+          <div class="mock">
+            <div class="mock-nav">
+              <div class="brand"><span class="mark"></span>Greenlight</div>
+              <div class="nav-links"><span>Product</span><span>Changelog</span><span>Pricing</span></div>
+              <div class="nav-actions"><span class="button">Sign in</span><span class="button primary">Start testing</span></div>
+            </div>
+            <div class="hero">
+              <div class="eyebrow">Self-healing QA automation</div>
+              <h3>Ship faster with tests that understand your app.</h3>
+              <p>Greenlight discovers flows, writes Playwright cases, runs them in real browsers, and repairs brittle selectors when the UI changes.</p>
+              <div><span class="button primary">Create project</span> <span class="button">View changelog</span></div>
+            </div>
+          </div>
+          <div class="mock dashboard">
+            <div class="toolbar"><h3>Execution dashboard</h3><div class="tabs"><span class="tab active">Cases</span><span class="tab">Artifacts</span><span class="tab">AI fixes</span></div></div>
+            <div class="table">
+              <div class="row head"><span>Test case</span><span>Owner</span><span>Status</span></div>
+              <div class="row"><span>Login accepts verified user</span><span>Auth</span><span class="status">Passed</span></div>
+              <div class="row"><span>Billing plan change keeps invoice history</span><span>Billing</span><span class="status">Healed</span></div>
+            </div>
+            <div class="mono">assert_url contains "/dashboard" · screenshot step_03.png</div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="mock form-card">
+            <h3>Welcome back</h3>
+            <p>Sign in to run tests, review screenshots, and approve AI-suggested fixes.</p>
+            <div class="field"><label>Email address</label><input value="qa@example.com" readonly></div>
+            <div class="field"><label>Password</label><input value="••••••••••" readonly></div>
+            <span class="button primary">Sign in</span>
+          </div>
+          <div class="mock changelog">
+            <div class="eyebrow">v1.9.10 · 2026-06-12</div>
+            <h3>Discovery-to-execution hardening</h3>
+            <div class="change-item"><strong>Discovery steps are normalized before execution.</strong><span>AI drafts now become runner-safe actions, selectors, and assertions before they enter the plan.</span></div>
+            <div class="change-item"><strong>Self-heal persists matching step fixes.</strong><span>When one selector is repaired, sibling cases using the same old selector inherit the repair.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="option set-b">
+      <div class="option-header">
+        <div class="option-title">
+          <h2>Option B: Editorial Product</h2>
+          <span>More personality for marketing while keeping app UI practical.</span>
+        </div>
+        <div class="font-stack">Display: Sora · Body: Source Sans 3 · UI: Manrope · Mono: IBM Plex Mono</div>
+      </div>
+      <div class="sample">
+        <div class="left">
+          <div class="mock">
+            <div class="mock-nav"><div class="brand"><span class="mark"></span>Greenlight</div><div class="nav-links"><span>Product</span><span>Changelog</span><span>Pricing</span></div><div class="nav-actions"><span class="button">Sign in</span><span class="button primary">Start testing</span></div></div>
+            <div class="hero"><div class="eyebrow">Self-healing QA automation</div><h3>Ship faster with tests that understand your app.</h3><p>Greenlight discovers flows, writes Playwright cases, runs them in real browsers, and repairs brittle selectors when the UI changes.</p><div><span class="button primary">Create project</span> <span class="button">View changelog</span></div></div>
+          </div>
+          <div class="mock dashboard"><div class="toolbar"><h3>Execution dashboard</h3><div class="tabs"><span class="tab active">Cases</span><span class="tab">Artifacts</span><span class="tab">AI fixes</span></div></div><div class="table"><div class="row head"><span>Test case</span><span>Owner</span><span>Status</span></div><div class="row"><span>Login accepts verified user</span><span>Auth</span><span class="status">Passed</span></div><div class="row"><span>Billing plan change keeps invoice history</span><span>Billing</span><span class="status">Healed</span></div></div><div class="mono">assert_url contains "/dashboard" · screenshot step_03.png</div></div>
+        </div>
+        <div class="right">
+          <div class="mock form-card"><h3>Create your account</h3><p>Start with one project. Add environments and AI model settings later.</p><div class="field"><label>Work email</label><input value="qa@example.com" readonly></div><div class="field"><label>Company</label><input value="MakerBay" readonly></div><span class="button primary">Create account</span></div>
+          <div class="mock changelog"><div class="eyebrow">v1.9.10 · 2026-06-12</div><h3>Discovery-to-execution hardening</h3><div class="change-item"><strong>Discovery steps are normalized before execution.</strong><span>AI drafts now become runner-safe actions, selectors, and assertions before they enter the plan.</span></div><div class="change-item"><strong>Self-heal persists matching step fixes.</strong><span>When one selector is repaired, sibling cases using the same old selector inherit the repair.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="option set-c">
+      <div class="option-header">
+        <div class="option-title">
+          <h2>Option C: Friendly SaaS</h2>
+          <span>Warm, approachable, and polished. Good for signup and onboarding.</span>
+        </div>
+        <div class="font-stack">Display: Plus Jakarta Sans · Body/UI: DM Sans · Mono: Roboto Mono</div>
+      </div>
+      <div class="sample">
+        <div class="left">
+          <div class="mock"><div class="mock-nav"><div class="brand"><span class="mark"></span>Greenlight</div><div class="nav-links"><span>Product</span><span>Changelog</span><span>Pricing</span></div><div class="nav-actions"><span class="button">Sign in</span><span class="button primary">Start testing</span></div></div><div class="hero"><div class="eyebrow">Self-healing QA automation</div><h3>Ship faster with tests that understand your app.</h3><p>Greenlight discovers flows, writes Playwright cases, runs them in real browsers, and repairs brittle selectors when the UI changes.</p><div><span class="button primary">Create project</span> <span class="button">View changelog</span></div></div></div>
+          <div class="mock dashboard"><div class="toolbar"><h3>Execution dashboard</h3><div class="tabs"><span class="tab active">Cases</span><span class="tab">Artifacts</span><span class="tab">AI fixes</span></div></div><div class="table"><div class="row head"><span>Test case</span><span>Owner</span><span>Status</span></div><div class="row"><span>Login accepts verified user</span><span>Auth</span><span class="status">Passed</span></div><div class="row"><span>Billing plan change keeps invoice history</span><span>Billing</span><span class="status">Healed</span></div></div><div class="mono">assert_url contains "/dashboard" · screenshot step_03.png</div></div>
+        </div>
+        <div class="right"><div class="mock form-card"><h3>Welcome back</h3><p>Sign in to run tests, review screenshots, and approve AI-suggested fixes.</p><div class="field"><label>Email address</label><input value="qa@example.com" readonly></div><div class="field"><label>Password</label><input value="••••••••••" readonly></div><span class="button primary">Sign in</span></div><div class="mock changelog"><div class="eyebrow">v1.9.10 · 2026-06-12</div><h3>Discovery-to-execution hardening</h3><div class="change-item"><strong>Discovery steps are normalized before execution.</strong><span>AI drafts now become runner-safe actions, selectors, and assertions before they enter the plan.</span></div><div class="change-item"><strong>Self-heal persists matching step fixes.</strong><span>When one selector is repaired, sibling cases using the same old selector inherit the repair.</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="option set-d">
+      <div class="option-header">
+        <div class="option-title">
+          <h2>Option D: Technical Workbench</h2>
+          <span>Best for dense app screens, logs, changelog, and engineer trust.</span>
+        </div>
+        <div class="font-stack">Display/Body/UI: IBM Plex Sans · Mono: IBM Plex Mono</div>
+      </div>
+      <div class="sample">
+        <div class="left"><div class="mock"><div class="mock-nav"><div class="brand"><span class="mark"></span>Greenlight</div><div class="nav-links"><span>Product</span><span>Changelog</span><span>Pricing</span></div><div class="nav-actions"><span class="button">Sign in</span><span class="button primary">Start testing</span></div></div><div class="hero"><div class="eyebrow">Self-healing QA automation</div><h3>Ship faster with tests that understand your app.</h3><p>Greenlight discovers flows, writes Playwright cases, runs them in real browsers, and repairs brittle selectors when the UI changes.</p><div><span class="button primary">Create project</span> <span class="button">View changelog</span></div></div></div><div class="mock dashboard"><div class="toolbar"><h3>Execution dashboard</h3><div class="tabs"><span class="tab active">Cases</span><span class="tab">Artifacts</span><span class="tab">AI fixes</span></div></div><div class="table"><div class="row head"><span>Test case</span><span>Owner</span><span>Status</span></div><div class="row"><span>Login accepts verified user</span><span>Auth</span><span class="status">Passed</span></div><div class="row"><span>Billing plan change keeps invoice history</span><span>Billing</span><span class="status">Healed</span></div></div><div class="mono">assert_url contains "/dashboard" · screenshot step_03.png</div></div></div>
+        <div class="right"><div class="mock form-card"><h3>Create your account</h3><p>Start with one project. Add environments and AI model settings later.</p><div class="field"><label>Work email</label><input value="qa@example.com" readonly></div><div class="field"><label>Company</label><input value="MakerBay" readonly></div><span class="button primary">Create account</span></div><div class="mock changelog"><div class="eyebrow">v1.9.10 · 2026-06-12</div><h3>Discovery-to-execution hardening</h3><div class="change-item"><strong>Discovery steps are normalized before execution.</strong><span>AI drafts now become runner-safe actions, selectors, and assertions before they enter the plan.</span></div><div class="change-item"><strong>Self-heal persists matching step fixes.</strong><span>When one selector is repaired, sibling cases using the same old selector inherit the repair.</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="option set-e">
+      <div class="option-header">
+        <div class="option-title">
+          <h2>Option E: Public Sector Clear</h2>
+          <span>Highly legible, restrained, accessible. Strong for docs and enterprise buyers.</span>
+        </div>
+        <div class="font-stack">Display: Instrument Sans · Body/UI: Public Sans · Mono: JetBrains Mono</div>
+      </div>
+      <div class="sample">
+        <div class="left"><div class="mock"><div class="mock-nav"><div class="brand"><span class="mark"></span>Greenlight</div><div class="nav-links"><span>Product</span><span>Changelog</span><span>Pricing</span></div><div class="nav-actions"><span class="button">Sign in</span><span class="button primary">Start testing</span></div></div><div class="hero"><div class="eyebrow">Self-healing QA automation</div><h3>Ship faster with tests that understand your app.</h3><p>Greenlight discovers flows, writes Playwright cases, runs them in real browsers, and repairs brittle selectors when the UI changes.</p><div><span class="button primary">Create project</span> <span class="button">View changelog</span></div></div></div><div class="mock dashboard"><div class="toolbar"><h3>Execution dashboard</h3><div class="tabs"><span class="tab active">Cases</span><span class="tab">Artifacts</span><span class="tab">AI fixes</span></div></div><div class="table"><div class="row head"><span>Test case</span><span>Owner</span><span>Status</span></div><div class="row"><span>Login accepts verified user</span><span>Auth</span><span class="status">Passed</span></div><div class="row"><span>Billing plan change keeps invoice history</span><span>Billing</span><span class="status">Healed</span></div></div><div class="mono">assert_url contains "/dashboard" · screenshot step_03.png</div></div></div>
+        <div class="right"><div class="mock form-card"><h3>Welcome back</h3><p>Sign in to run tests, review screenshots, and approve AI-suggested fixes.</p><div class="field"><label>Email address</label><input value="qa@example.com" readonly></div><div class="field"><label>Password</label><input value="••••••••••" readonly></div><span class="button primary">Sign in</span></div><div class="mock changelog"><div class="eyebrow">v1.9.10 · 2026-06-12</div><h3>Discovery-to-execution hardening</h3><div class="change-item"><strong>Discovery steps are normalized before execution.</strong><span>AI drafts now become runner-safe actions, selectors, and assertions before they enter the plan.</span></div><div class="change-item"><strong>Self-heal persists matching step fixes.</strong><span>When one selector is repaired, sibling cases using the same old selector inherit the repair.</span></div></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

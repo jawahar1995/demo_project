@@ -1,0 +1,75 @@
+# Greenlight Platform: Implementation Tasks by Priority
+
+This document details the highest-priority implementation tasks derived from the source code gap analysis. Each task is mapped to the target user persona, the corresponding User Journey, and specific Test Case IDs to ensure alignment with the platform's strategic goals.
+
+---
+
+## 🔴 PRIORITY: CRITICAL (Immediate Focus - High ROI, Low Friction)
+
+### Task T-01: Core Web Vitals & Performance Budget Enforcement
+- **Target Persona**: Frontend Developer, Performance Engineer
+- **Mapped User Journey**: Performance Budget & Core Web Vitals Validation
+- **Mapped Test Cases**: TC-PERF-001 (Budget Definition), TC-PERF-002 (Granular Attribution), TC-PERF-003 (Progressive Enhancement)
+- **Detailed Description**: Extend `test_runner.py` to capture Core Web Vitals (LCP, INP, CLS) and network payload sizes during every functional test execution. Allow users to define performance budgets in the config. If a test passes functionally but violates the performance budget, the test fails with a specific attribution (e.g., "Unoptimized image added 1.2MB").
+- **Why It's Important**: Traditional E2E tools (Playwright, Cypress, Mabl) only check functional pass/fail, letting performance debt silently accumulate until production. By baking performance gates directly into functional tests, Greenlight catches regressions at the PR level, a massive differentiator that bridges the gap between QA and performance engineering.
+
+### Task T-02: DevSecOps Automated Vulnerability Scanning in QA
+- **Target Persona**: Security Engineer, QA Lead
+- **Mapped User Journey**: Automated Security & Vulnerability Scanning in QA (DevSecOps)
+- **Mapped Test Cases**: TC-SEC-001 (Safe Payload Generation), TC-SEC-002 (Context-Aware Filtering), TC-SEC-003 (Network Inspection)
+- **Detailed Description**: Create `security_scanner.py` to intercept form fills and network responses during test execution. Inject harmless, uniquely identifiable tokens (e.g., `<script>gl-test-123</script>`) to detect reflected XSS. Flag missing security headers (CSP, HSTS) or PII leakage in console logs/network responses.
+- **Why It's Important**: DAST/SAST tools are siloed, slow, and produce massive false positives. Because the Greenlight agent is already interacting with inputs and reading responses, it can trivially perform lightweight security checks as a byproduct of functional testing, shifting security left without adding separate pipeline steps.
+
+---
+
+## 🟠 PRIORITY: HIGH (Core Differentiation - Beats Competitors)
+
+### Task T-03: Predictive Test Selection & Flakiness Quarantine
+- **Target Persona**: SDET, DevOps Engineer
+- **Mapped User Journey**: CI/CD Integration & Parallel Execution
+- **Mapped Test Cases**: TC-PRED-001 (Git Diff to Test Mapping), TC-PRED-002 (Flakiness Scoring Accuracy)
+- **Detailed Description**: Enhance `plan_orchestrator.py` to build a dependency graph mapping source files to test files. On a PR trigger, analyze the Git diff and calculate a "Flakiness Score" based on historical execution data. Dynamically generate a minimal test suite, running only impacted tests and auto-quarantining highly flaky ones.
+- **Why It's Important**: Running full regression suites on every PR is the #1 cause of CI/CD bottlenecks. Competitors like Katalon run everything sequentially. Greenlight will slash CI times by 70%+ by running only the 5% of tests that actually matter for a given code change, while proactively hiding flaky noise.
+
+### Task T-04: Ephemeral Webhook Catcher & Third-Party Simulation
+- **Target Persona**: Backend Developer, Integration Engineer
+- **Mapped User Journey**: Third-Party Integration & Webhook Validation
+- **Mapped Test Cases**: TC-WEB-001 (Ephemeral Endpoint Generation), TC-WEB-002 (Dynamic Payload Mutation), TC-WEB-003 (Zero-Config Tunneling)
+- **Detailed Description**: Build a lightweight internal service (`webhook_catcher.py`) that provisions unique, temporary webhook URLs per test run. Allow the AI agent to simulate inbound third-party payloads (e.g., Stripe `invoice.payment_succeeded`) matching official API schemas, and verify the application's reaction.
+- **Why It's Important**: Testing webhooks traditionally requires complex ngrok setups or brittle, shared sandbox accounts that get depleted. Greenlight's zero-config, schema-accurate simulation eliminates third-party flakiness entirely, making integration testing as reliable as unit testing.
+
+### Task T-05: Omnichannel State Sharing (Web + SMS/Email)
+- **Target Persona**: Senior SDET, Product QA Lead
+- **Mapped User Journey**: Omnichannel & Cross-Platform End-to-End Orchestration
+- **Mapped Test Cases**: TC-OMNI-001 (Robust State Sharing), TC-OMNI-002 (Synchronized Timing), TC-OMNI-003 (Unified Debugging)
+- **Detailed Description**: Extend the test runner to support multi-context execution. Allow a test to spin up a web browser and an email/SMS inbox simulator simultaneously, passing variables (like OTPs or session tokens) between them seamlessly within a single test script.
+- **Why It's Important**: Real user journeys span multiple surfaces (e.g., sign up on web → verify via SMS → complete in mobile app). Competitors force teams to write disjointed, fragile scripts for each surface. Greenlight will be the first to natively orchestrate and share state across these boundaries in a single, cohesive flow.
+
+---
+
+## 🟡 PRIORITY: MEDIUM (Ecosystem Expansion & Polish)
+
+### Task T-06: Schema-Aware Synthetic Data Generation
+- **Target Persona**: SDET, QA Engineer
+- **Mapped User Journey**: Test Data Management & Synthetic Data Generation
+- **Mapped Test Cases**: TC-DATA-001 (Context-Aware Generation), TC-DATA-002 (State Management), TC-DATA-003 (PII & Compliance Safety)
+- **Detailed Description**: Upgrade `datasets_service.py` to parse OpenAPI/Swagger specs or database schemas. Instead of static CSVs, the AI dynamically generates context-valid data (e.g., valid US phone numbers, passwords meeting specific regex rules) and passes state between test steps automatically.
+- **Why It's Important**: Hardcoded test data is the leading cause of "test passed locally but failed in CI" due to unique constraint violations or stale data. Schema-aware generation ensures tests are always resilient and compliant, requiring near-zero maintenance.
+
+### Task T-07: Mobile Semantic Locator & Execution Wrapper
+- **Target Persona**: Mobile QA Engineer, SDET
+- **Mapped User Journey**: Mobile & Native App Testing Workflow
+- **Mapped Test Cases**: TC-MOB-001 (Robust Mobile Selectors), TC-MOB-002 (Native Dialog Handling), TC-MOB-003 (Gesture Accuracy)
+- **Detailed Description**: Populate the empty `mobile/` directory with a Maestro or Appium wrapper. Crucially, adapt the existing `semantic_locator.py` logic to parse mobile accessibility trees (iOS `accessibilityId`, Android `resource-id`) instead of just web DOM trees.
+- **Why It's Important**: Mobile testing is notoriously brittle due to XPath reliance. By porting Greenlight's proven intent-based semantic resolution to mobile, we offer the same "write once, heal anywhere" stability for native apps that we already provide for the web.
+
+---
+
+## 📋 Execution Strategy
+
+1. **Sprint 1-2**: Execute T-01 and T-02. These are modular additions to `test_runner.py` and `action_registry.py` that deliver immediate, visible value without requiring major architectural refactors.
+2. **Sprint 3-4**: Execute T-03 and T-04. These establish the core "intelligent orchestration" layer that drastically reduces CI times and third-party flakiness.
+3. **Sprint 5-6**: Execute T-05 and T-06. These complete the advanced E2E and data management capabilities.
+4. **Sprint 7+**: Execute T-07 and remaining polish items (Executive Reporting, Dual-View UI).
+
+*Note: All tasks above are directly supported by the detailed blueprints in `analysis/user-journeys/` and `analysis/next-gen-features/`.*

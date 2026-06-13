@@ -1,0 +1,34 @@
+# Test Plan: Autonomous Test Generation
+
+## Test Group: DOM Exploration & Mapping
+**Objective**: Verify the QA agent can accurately discover and map interactive elements in various web application architectures.
+
+### Test Cases
+- **TC-AG-001 (High)**: Static HTML Page Mapping
+  - **Steps**: Point agent to a simple static HTML page with standard buttons, inputs, and links. Request a map of interactive elements.
+  - **Expected Result**: Agent returns a structured list of elements with stable selectors (e.g., `id`, `data-testid`, `aria-label`), avoiding fragile XPath/CSS selectors.
+- **TC-AG-002 (High)**: Dynamic SPA (React/Vue) Mapping
+  - **Steps**: Point agent to a Single Page Application where DOM elements are rendered asynchronously.
+  - **Expected Result**: Agent waits for network idle or specific DOM mutations before mapping, correctly identifying dynamically generated elements.
+- **TC-AG-003 (Medium)**: Shadow DOM & Iframe Handling
+  - **Steps**: Target a page containing Shadow DOM components or nested iframes.
+  - **Expected Result**: Agent successfully pierces Shadow DOM boundaries or switches iframe context to map elements inside them.
+
+## Test Group: Action Synthesis & Script Generation
+**Objective**: Verify the agent can translate high-level goals into executable, robust test scripts.
+
+### Test Cases
+- **TC-AG-004 (High)**: Basic Flow Generation
+  - **Steps**: Provide goal: "Log in with valid credentials and verify dashboard loads."
+  - **Expected Result**: Agent generates a script with `navigate`, `fill`, `click`, and `assertVisible` steps, including appropriate wait strategies (e.g., `waitForSelector`).
+- **TC-AG-005 (High)**: Data-Driven Test Generation
+  - **Steps**: Provide goal: "Register 3 new users with unique emails."
+  - **Expected Result**: Agent generates a loop or parameterized test, utilizing a mock data generator (e.g., `faker.email()`) for unique inputs.
+- **TC-AG-006 (Medium)**: Negative Path Generation
+  - **Steps**: Provide goal: "Attempt login with wrong password and verify error message."
+  - **Expected Result**: Agent correctly infers the negative assertion and generates the corresponding validation step.
+
+## Architecture & Design Evaluation Checkpoints
+- [ ] **Modularity**: Is the DOM mapper decoupled from the script generator? Can we swap the underlying browser automation tool (e.g., Playwright to Puppeteer) without rewriting the logic?
+- [ ] **State Management**: How does the agent maintain context between the exploration phase and the generation phase? Is it using a structured intermediate representation (e.g., AST or JSON workflow)?
+- [ ] **Extensibility**: Can we easily add support for new target frameworks (e.g., generating Cypress code instead of Playwright) via a plugin architecture?

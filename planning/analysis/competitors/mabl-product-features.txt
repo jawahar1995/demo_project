@@ -1,0 +1,32 @@
+# Competitor Analysis: Mabl
+
+## Overview & Target Audience
+Mabl is a leading intelligent test automation platform designed for agile and DevOps teams. It targets organizations looking to reduce test maintenance overhead and accelerate release cycles without requiring deep coding expertise from all QA members.
+
+## Core Product Features (Ordered by Priority)
+
+### High Priority (Core Differentiators)
+1. **Auto-Healing Tests**: Machine learning algorithms automatically detect UI changes and repair broken selectors at runtime, drastically reducing test flakiness and maintenance.
+2. **Intelligent Test Creation (Auto-tests)**: Users record a single manual walkthrough, and Mabl automatically generates parameterized, data-driven tests with built-in assertions.
+3. **Unified Cross-Environment Testing**: Native support for web, API, and mobile testing within a single platform, allowing end-to-end journey validation.
+
+### Medium Priority (Supporting Features)
+4. **Root Cause Analysis**: When a test fails, Mabl provides detailed diagnostics, including DOM snapshots, network logs, and console errors, pinpointing the exact failure point.
+5. **CI/CD Integration**: Seamless plugins for Jenkins, GitHub Actions, GitLab, and Azure DevOps, enabling tests to run on every pull request.
+6. **Test Data Management**: Built-in tools for generating synthetic data and managing secure credentials without hardcoding them in scripts.
+
+## Detailed User Workflow
+1. **Onboarding**: User installs the Mabl Trainer (Chrome extension) and navigates to their application.
+2. **Creation**: User clicks "Record" and performs a manual workflow (e.g., login, add to cart). Mabl automatically captures steps, infers assertions (e.g., "URL changed to /cart"), and suggests validations.
+3. **Parameterization**: User converts hardcoded values (e.g., "test@test.com") into variables, linking them to a CSV data file for data-driven testing.
+4. **Execution**: User triggers the test locally or pushes it to the Mabl cloud. Mabl executes it across multiple browsers and viewport sizes simultaneously.
+5. **Maintenance**: If a button ID changes, Mabl's auto-healer finds the element using alternative attributes (text, hierarchy), passes the test, and flags the change in the dashboard for review.
+
+## Competitive Advantages (Why they are the best)
+- **Lowest Maintenance Overhead**: The auto-healing engine is widely considered the most robust in the market, saving teams hundreds of hours.
+- **Speed to Value**: Non-technical QA analysts can build complex, reliable tests in minutes via the recorder.
+
+## Weaknesses / Gaps (Opportunities for makerbay-qabot)
+- **Black Box Nature**: Advanced users sometimes find it difficult to inject custom, complex JavaScript logic into auto-tests.
+- **Cost**: Enterprise pricing can be prohibitive for smaller teams or startups.
+- **Agent Autonomy**: Mabl relies heavily on recorded paths; it lacks a fully autonomous "AI agent" that can explore and write tests from a natural language prompt without a recording step.

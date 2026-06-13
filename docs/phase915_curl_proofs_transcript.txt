@@ -1,0 +1,24 @@
+============================================
+ Phase 9.1.5 — cross-org access proofs
+ base: http://localhost:8001
+============================================
+[setup] Alice token: eyJhbGciOiJIUzI1NiIsInR5...   Bob token: eyJhbGciOiJIUzI1NiIsInR5...
+[setup] Alice project_id: proj_2549bacab1fe
+
+PROOF 1: GET /api/projects/proj_2549bacab1fe/webhook-info (Bob, non-member)
+  HTTP 404
+  body: {"detail":"Project not found"}
+
+[setup] Alice plan_id: plan_ae94603914a7
+PROOF 2: PATCH /api/plans/plan_ae94603914a7 (Bob, non-member, tries to rename to 'pwned')
+  HTTP 404
+  body: {"detail":"Project not found"}
+
+[setup] Seeded exec_id: exec_p915_1780114226 for Alice's project
+PROOF 3: POST /api/executions/exec_p915_1780114226/control?action=stop (Bob, non-member)
+  HTTP 404
+  body: {"detail":"Project not found"}
+
+============================================
+ All 3 proofs returned 404 (existence-hidden)
+============================================

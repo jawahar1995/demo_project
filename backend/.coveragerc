@@ -1,0 +1,35 @@
+# Coverage config for pytest-cov. Run with:
+#   pytest --cov --cov-report=term-missing --cov-report=html
+[run]
+source = .
+omit =
+    tests/*
+    tests/integration/*
+    tests/live/*
+    tests/stress/*
+    migrations/*
+    scripts/*
+    phaseE_*.py
+    phaseF*.py
+    backend_test*.py
+    artifacts/store.py
+    capture_screens.py
+    test_runner.py
+    */__init__.py
+    */conftest.py
+branch = true
+
+[report]
+# Show lines that aren't covered.
+show_missing = true
+skip_empty = true
+# Don't fail the build on coverage threshold yet — measurement-only for now.
+fail_under = 0
+exclude_lines =
+    pragma: no cover
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+
+[html]
+directory = htmlcov

@@ -1,0 +1,26 @@
+# User Journey: Collaborative Test Review & Team Workflow
+
+## Persona: Engineering Team (QA, Developer, Product Manager)
+## Objective: Foster seamless collaboration on test creation, review, and maintenance, treating test code with the same rigor and collaborative workflow as production code.
+
+## Competitive Benchmark
+- **Competitors (Siloed Tools)**: Tests are often created by QA in a black-box recorder, making it hard for developers to review, understand, or contribute to them, leading to a "throw it over the wall" mentality.
+- **Greenlight Advantage**: Tests are first-class citizens in the Git workflow. AI facilitates cross-functional collaboration by translating technical test steps into business-readable summaries and vice versa.
+
+## Step-by-Step User Journey
+1. **Test Creation (QA)**: QA Engineer uses Greenlight to generate a new end-to-end test for a recently shipped feature.
+2. **Automated PR Creation**: Greenlight automatically opens a Pull Request containing the new test file, along with an AI-generated PR description summarizing: "Adds E2E coverage for the new guest checkout flow. Covers 3 happy paths and 1 error state."
+3. **Developer Review (Dev)**: A backend developer reviews the PR. They notice the test uses a hardcoded mock. They leave an inline comment: "Can we use the `@greenlight-mock` helper here to make this more resilient?"
+4. **AI-Assisted Resolution (QA)**: The QA engineer clicks a "Fix with AI" button on the comment. Greenlight updates the test code to use the requested helper and pushes a new commit.
+5. **Product Validation (PM)**: The Product Manager reviews the PR. Greenlight provides a "Business Logic Summary" tab, showing the plain-English steps the test covers, allowing the PM to confidently approve the test coverage without reading code.
+6. **Merge & Onboarding**: The PR is merged. The test is automatically added to the nightly regression suite, and the team's coverage dashboard updates.
+
+## System Expectations (Must Work)
+- [ ] **Git-Native Workflow**: All test modifications must flow through standard Git PR workflows, supporting approvals, inline comments, and branch policies.
+- [ ] **Dual-View Test Representation**: The platform must seamlessly toggle between a technical view (code) and a business view (Gherkin/plain English) to cater to different personas reviewing the same artifact.
+- [ ] **AI Comment Resolution**: The AI must be able to understand inline code review comments and propose accurate, context-aware code modifications to resolve them.
+- [ ] **Ownership & Notifications**: The system must automatically assign test ownership based on git blame or code owners, and notify the right people when their tests become flaky or fail.
+
+## Success Metrics
+- Percentage of tests created/modified via collaborative PRs: > 95%.
+- Reduction in "test review" cycle time: > 50% (due to AI-generated summaries and auto-fixes).

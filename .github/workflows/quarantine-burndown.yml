@@ -1,0 +1,56 @@
+# Audit B6/c-5 — weekly quarantine burn-down probe.
+#
+# Runs quarantine bucket A (test-order pollution candidates — the most
+# likely to graduate) every Monday and publishes pass/fail counts to the
+# run summary. A quarantined test that PASSES here is a graduation
+# candidate: remove its entry from backend/tests/_quarantine_map.json,
+# lower backend/tests/_quarantine_baseline.txt, and move on.
+#
+# The job never fails the workflow — quarantined tests are EXPECTED to
+# fail; the value is the weekly signal of which ones no longer do.
+name: Quarantine burn-down
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  bucket-a:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+        options: --health-cmd "mongosh --eval 'db.runCommand({ping:1})'" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+      - name: Current quarantine ledger
+        working-directory: backend
+        run: python tests/check_quarantine.py
+      - name: Run quarantine bucket A
+        run: bash scripts/test.sh quarantined-bucket A 2>&1 | tee /tmp/bucket_a.log || true
+        env:
+          MONGO_URL: mongodb://localhost:27017
+          DB_NAME: test_greenlight
+          REACT_APP_BACKEND_URL: http://localhost:8000
+      - name: Summarize graduation candidates
+        if: always()
+        run: |
+          {
+            echo "## Bucket A weekly probe"
+            echo ""
+            echo '```'
+            tail -n 30 /tmp/bucket_a.log
+            echo '```'
+            echo ""
+            echo "Tests that PASSED above are graduation candidates:"
+            echo "remove their _quarantine_map.json entry and lower _quarantine_baseline.txt."
+          } >> "$GITHUB_STEP_SUMMARY"

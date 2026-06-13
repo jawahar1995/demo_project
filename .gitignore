@@ -1,0 +1,130 @@
+# ======== IDE & Editors ========
+.idea/
+.vscode/
+.vs/
+.commandcode/
+.kilo/
+*.swp
+*.swo
+*~
+*.sqlite
+*.sqlite-journal
+
+# ======== Node / JavaScript ========
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Production builds
+/build
+/dist
+dist/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Caches
+.cache/
+*.tsbuildinfo
+
+# ======== Python ========
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# ======== Environment & Secrets ========
+# Note: .env files intentionally NOT ignored — required for Kubernetes deployment build context.
+# Keep secrets rotated/managed via deployment platform; do not commit production credentials here.
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+credentials.json
+*.pem
+*.key
+.credentials
+*token.json*
+*credentials.json*
+
+# ======== Logs ========
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# ======== OS & System ========
+.DS_Store
+Thumbs.db
+*.pem
+dump.rdb
+
+# ======== Storage & Uploads ========
+backend/storage/screenshots/
+
+# ======== Test & Coverage ========
+/coverage
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+
+# ======== Deployment ========
+.vercel
+
+# ======== Project-specific ========
+chainlit.md
+.chainlit
+.ac
+agenthub/agents/youtube/db
+memory/test_credentials.md
+
+# ======== Archives ========
+**/*.zip
+**/*.tar.gz
+**/*.tar
+**/*.tgz
+*.pack
+*.deb
+*.dylib
+.env
+.env.*
+*.env
+/test_reports
+/terminals

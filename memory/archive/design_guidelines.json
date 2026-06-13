@@ -1,0 +1,115 @@
+{
+  "theme": "LIGHT",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "design_philosophy": "Objective, rigid, and functional. Focus on progressive disclosure and high-density data visualization suitable for QA engineers and developers. Use 'Grid Borders' surface strategy to expose the skeleton of the UI.",
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#F9FAFB",
+      "tertiary": "#F3F4F6",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#4B5563",
+      "muted": "#9CA3AF",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E5E7EB",
+      "focus": "#2563EB",
+      "ai_glow": "rgba(37, 99, 235, 0.5)"
+    },
+    "accent": {
+      "primary": "#2563EB",
+      "primary_hover": "#1D4ED8",
+      "destructive": "#EF4444",
+      "success": "#10B981",
+      "warning": "#F59E0B"
+    },
+    "status": {
+      "pass": { "bg": "#D1FAE5", "text": "#065F46", "border": "#34D399" },
+      "fail": { "bg": "#FEE2E2", "text": "#991B1B", "border": "#F87171" },
+      "running": { "bg": "#DBEAFE", "text": "#1E40AF", "border": "#60A5FA" },
+      "skipped": { "bg": "#FEF3C7", "text": "#92400E", "border": "#FBBF24" },
+      "pending": { "bg": "#F3F4F6", "text": "#374151", "border": "#9CA3AF" }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Chivo', sans-serif",
+      "body": "'IBM Plex Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "sizing": {
+      "h1": "text-4xl font-black tracking-tighter",
+      "h2": "text-2xl font-bold tracking-tight",
+      "h3": "text-xl font-bold",
+      "h4": "text-lg font-semibold",
+      "body": "text-sm leading-relaxed",
+      "small": "text-xs",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em]"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use generous spacing for macro layout (p-8, p-12) and tight spacing for micro components (gap-4, p-4) to maintain data density without clutter.",
+    "container_padding": "p-6 or p-8 for main content areas.",
+    "grid_strategy": "Control Room Grid (Mode B). grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6. Every pixel must be utilized with h-full.",
+    "alignment": "Left-align dense content and data. Use tabular-nums for metrics."
+  },
+  "surface_strategies": {
+    "cards": "Flat background (bg-white), 1px subtle border (border-gray-200), no shadow. On hover: -translate-y-1, shadow-sm, border-gray-300.",
+    "header": "Solid White background with a hard bottom border (border-b border-gray-200).",
+    "tables_and_lists": "Grid Borders: expose the grid. border-collapse with border-b and border-r on items.",
+    "ai_elements": "Use 'Tracing Beam' or subtle glowing borders (ring-1 ring-blue-500/50 shadow-[0_0_15px_rgba(37,99,235,0.1)]) to highlight AI-generated content (e.g., Discovery suggestions)."
+  },
+  "components": {
+    "buttons": "Square or minimal rounding (rounded). High contrast. Primary: bg-blue-600 text-white hover:bg-blue-700. Secondary: bg-gray-100 text-gray-900 hover:bg-gray-200.",
+    "badges": "Status badges must use high contrast colors and defined borders (see colors.status).",
+    "inputs": "Shadcn UI defaults but with flat design. Focus states must have ring-2 ring-blue-500.",
+    "tabs": "Shadcn Tabs, override h-9 to h-auto. Minimalist underline style preferred over segmented controls.",
+    "test_replay_viewer": "Video/screenshot timeline. Use a scrubber component with thumbnail tooltips. Wrap in a strict flex-col container.",
+    "data_visualization": "Recharts for analytics (flakiness, coverage). Line charts and bar charts with stark grid lines.",
+    "test_plan_tree": "Hierarchical list using left-border indentations (border-l-2 border-gray-200) to show Modules -> Groups -> Cases."
+  },
+  "motion_and_interactions": {
+    "hover_states": "All interactive elements must explicitly change color or slightly translate (e.g., hover:bg-gray-50).",
+    "page_transitions": "Subtle fade-in (opacity 0 to 1 over 0.2s).",
+    "ai_generation": "Use pulsing skeletons or a typewriter effect for streaming AI test plan generation. Use Lucide 'Sparkles' icon with a subtle spin or pulse."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use icons to denote status (CheckCircle2, XCircle, Clock, FastForward, Play) and AI features (Sparkles). Add aria-hidden='true' to decorative icons."
+  },
+  "image_urls": {
+    "logo": {
+      "url": "https://images.unsplash.com/photo-1776870467525-fe80f919d6ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHRlY2glMjBsb2dvfGVufDB8fHx8MTc3NzEyNzUyN3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract geometric tech logo for the platform branding. Place in the top-left of the header.",
+      "category": "branding"
+    },
+    "avatar": {
+      "url": "https://images.unsplash.com/photo-1609371497456-3a55a205d5eb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBhdmF0YXIlMjBoZWFkc2hvdHxlbnwwfHx8fDE3NzcxMjc1Mjd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Professional avatar for the top right user profile in the header.",
+      "category": "user_profile"
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure all text meets APCA/WCAG AA standards. Use text-gray-900 for primary text.",
+    "test_ids": "All interactive and key informational elements MUST include a data-testid attribute (e.g., data-testid='create-project-btn')."
+  },
+  "instructions_to_main_agent": [
+    "Load fonts in index.html or global CSS: @import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');",
+    "Set up Tailwind configuration to include the custom colors and font families (sans: ['IBM Plex Sans', 'sans-serif'], heading: ['Chivo', 'sans-serif'], mono: ['JetBrains Mono', 'monospace']).",
+    "Implement the Layout with a top header containing the logo and avatar, and a side navigation or top navigation for dashboard/projects.",
+    "Build the Projects Dashboard using the 'Control Room' grid layout.",
+    "Implement the Project Detail page with Tabs (Test Plan, Executions, Reports, Discovery, Analytics).",
+    "For the Test Plan view, create a hierarchical editable tree (Modules -> Groups -> Cases).",
+    "Implement the AI test plan generation flow with a loading/streaming state (use 'Sparkles' icon and pulse animations).",
+    "Build the Test Execution view with live status and real-time step logs (using monospace font).",
+    "Build the Test Replay viewer with a timeline and play/pause controls.",
+    "Build the Settings page for OpenRouter API key and model selection.",
+    "Use Shadcn UI components extensively but customize them to be flat and sharp (minimal border-radius).",
+    "Ensure every interactive element has a data-testid attribute.",
+    "Do not use placeholder URLs for images; use the provided image_urls in this file."
+  ]
+}

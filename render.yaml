@@ -1,0 +1,35 @@
+# Render Blueprint — deploys a static site (frontend) + web service (backend)
+# as two separate services with proper SPA routing.
+#
+# Usage: Upload to Render as a new Blueprint, or use as reference for
+# dashboard manual configuration.
+
+services:
+  - type: web
+    name: greenlight-api
+    env: docker
+    plan: standard
+    dockerfilePath: Dockerfile.backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: GREENLIGHT_ENV
+        value: production
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: SEED_DEMO_USERS
+        value: "false"
+
+  - type: static
+    name: greenlight-frontend
+    buildCommand: cd frontend && yarn build
+    publishPath: frontend/build
+    envVars:
+      - key: REACT_APP_BACKEND_URL
+        value: https://greenlight-api-afuk.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://greenlight-api-afuk.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

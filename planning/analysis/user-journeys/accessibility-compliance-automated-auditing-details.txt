@@ -1,0 +1,25 @@
+# User Journey: Accessibility (a11y) & Compliance Automated Auditing
+
+## Persona: Frontend Developer / Compliance Officer
+## Objective: Automatically detect and prevent accessibility violations (WCAG) and compliance issues during the development cycle, shifting a11y testing left.
+
+## Competitive Benchmark
+- **Competitors (Standalone a11y tools)**: Require running separate scans (e.g., axe-core CLI) and manually correlating findings with specific UI components or test flows.
+- **Greenlight Advantage**: Accessibility auditing is baked into every single test execution. The AI not only flags violations but suggests the exact code fix to resolve them.
+
+## Step-by-Step User Journey
+1. **Implicit Scanning**: As the standard functional test suite runs (e.g., navigating pages, opening modals), Greenlight silently runs an accessibility audit on every new DOM state.
+2. **Violation Detection**: The agent detects an issue: "The 'Submit' button lacks an `aria-label`, and the color contrast ratio is 3.5:1 (fails WCAG AA)."
+3. **Contextual Reporting**: The failure is logged not as a separate a11y report, but attached directly to the test step where the element was interacted with, complete with a screenshot highlighting the offending element.
+4. **AI Remediation Suggestion**: The developer clicks the failure. Greenlight provides the exact code snippet to fix it: "Add `aria-label='Submit form'` to `<button id='submit'>` and change background color to `#005A9E`."
+5. **Auto-Fix PR**: The developer clicks "Generate Fix PR". Greenlight creates a branch, applies the a11y fixes to the source code, and opens a Pull Request.
+
+## System Expectations (Must Work)
+- [ ] **Zero-Performance Impact**: The a11y scanning must be highly optimized so it does not significantly slow down the primary functional test execution.
+- [ ] **Actionable Remediation**: Reports must go beyond "WCAG 2.1 AA Failed" and provide copy-pasteable code fixes or design token adjustments.
+- [ ] **False Positive Suppression**: The AI must understand context (e.g., decorative images don't need alt text, or specific brand colors that have an approved contrast exception).
+- [ ] **Continuous Monitoring**: Accessibility scores must be tracked over time in the dashboard, alerting the team if the overall a11y health of the application degrades.
+
+## Success Metrics
+- Number of a11y violations reaching production: Reduced by > 80%.
+- Time to remediate an a11y finding: < 10 minutes (via auto-suggested fixes).

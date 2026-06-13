@@ -1,0 +1,26 @@
+# User Journey: Mobile & Native App Testing Workflow
+
+## Persona: Mobile QA Engineer / SDET
+## Objective: Automate testing for iOS and Android native/hybrid applications with the same ease and AI-powered intelligence as web testing.
+
+## Competitive Benchmark
+- **Competitors (Appium/Traditional Mobile)**: Require complex device farm setups, fragile XPath selectors, and deep knowledge of mobile-specific frameworks, leading to high maintenance.
+- **Greenlight Advantage**: Unified AI agent that understands mobile UI hierarchies (View Hierarchy on iOS, UI Automator on Android), offering self-healing and natural language test generation for mobile apps.
+
+## Step-by-Step User Journey
+1. **App Ingestion**: Mobile QA uploads the `.apk` or `.ipa` file, or provides a TestFlight/Play Store internal testing link to Greenlight.
+2. **Device Selection**: User selects target devices from a visual grid (e.g., "iPhone 15 Pro, iOS 17" and "Samsung Galaxy S24, Android 14").
+3. **Natural Language Test Creation**: User types: "Open the app, grant notification permissions, navigate to settings, and enable dark mode."
+4. **Mobile-Specific AI Mapping**: The Greenlight agent interacts with the mobile accessibility layer (not just screen coordinates), identifying elements by their resource IDs, content descriptions, or iOS accessibility identifiers.
+5. **Execution & Gesture Handling**: The test runs on real devices in the cloud. The AI correctly handles mobile-specific interactions like swipes, long-presses, and native permission dialogs.
+6. **Unified Reporting**: Results are displayed in the same dashboard as web tests, with device-specific metadata (OS version, battery level, network conditions) and screen recordings.
+
+## System Expectations (Must Work)
+- [ ] **Robust Mobile Selectors**: The AI must prioritize mobile-native selectors (e.g., `accessibilityId`, `resource-id`) over fragile screen coordinates or absolute XPaths.
+- [ ] **Native Dialog Handling**: The agent must automatically detect and handle common native OS dialogs (e.g., "Allow 'App' to send notifications?") without explicit user scripting.
+- [ ] **Real Device Cloud Integration**: Seamless integration with device farms (e.g., BrowserStack, Sauce Labs, or a proprietary Greenlight device cloud) with zero local emulator setup required.
+- [ ] **Gesture Accuracy**: AI-generated swipe, pinch, and scroll actions must be reliable and account for different screen sizes and scrollable container boundaries.
+
+## Success Metrics
+- Mobile test creation time: On par with web test creation (< 10 minutes per flow).
+- Mobile test flakiness rate: < 5% (matching or beating web test stability).

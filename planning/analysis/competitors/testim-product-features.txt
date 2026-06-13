@@ -1,0 +1,32 @@
+# Competitor Analysis: Testim
+
+## Overview & Target Audience
+Testim is an AI-powered test automation platform focused on speed and stability. It targets engineering and QA teams that want to write tests quickly using a visual editor but need the underlying code to be robust and version-controllable.
+
+## Core Product Features (Ordered by Priority)
+
+### High Priority (Core Differentiators)
+1. **Smart Locators (AI Element Identification)**: Testim evaluates over 1,000 attributes for every UI element. If the primary locator fails, it dynamically ranks and uses the next best attribute, ensuring high test stability.
+2. **Visual Test Editor with Code Export**: Tests are built via a drag-and-drop visual interface, but every action is backed by clean, readable JavaScript/TypeScript code that can be exported and version-controlled in Git.
+3. **Root Cause Analysis & Visual Diffing**: Automatically captures screenshots and video on failure, highlighting the exact DOM change that caused the break.
+
+### Medium Priority (Supporting Features)
+4. **Custom Steps & Hooks**: Allows developers to write custom JavaScript code for complex validations or API calls, blending low-code and pro-code approaches.
+5. **Parallel Execution**: Cloud-based grid execution that runs tests across multiple browsers and OS combinations simultaneously to reduce CI/CD pipeline time.
+6. **Self-Service Test Data**: Integration with external databases and APIs to fetch or generate test data dynamically during execution.
+
+## Detailed User Workflow
+1. **Setup**: User installs the Testim browser extension and authenticates with their workspace.
+2. **Authoring**: User records a flow. Testim's AI immediately analyzes the DOM and assigns a "stability score" to each step's locator.
+3. **Enhancement**: User adds assertions (e.g., "verify text equals 'Success'") or custom JS hooks via the visual editor.
+4. **Version Control**: User exports the test as a Git repository or syncs it with their existing GitHub/GitLab repo, treating tests as code.
+5. **Execution & Healing**: Tests run in the CI pipeline. If a locator degrades, Testim's AI suggests a more stable alternative, which the user approves with one click.
+
+## Competitive Advantages (Why they are the best)
+- **Hybrid Approach**: Perfectly bridges the gap between manual QA (visual editor) and SDETs (code export and custom JS).
+- **Transparent AI**: Unlike some black-box tools, Testim shows exactly *why* it chose a specific locator and how stable it is.
+
+## Weaknesses / Gaps (Opportunities for makerbay-qabot)
+- **Learning Curve for Advanced Features**: Leveraging custom hooks and complex data binding requires JavaScript knowledge, which can alienate pure manual testers.
+- **Mobile Testing**: While it supports mobile web, native mobile app testing capabilities are less mature compared to dedicated mobile-first platforms.
+- **Agent Autonomy**: Like Mabl, it relies on user-driven recording rather than autonomous AI exploration and generation.

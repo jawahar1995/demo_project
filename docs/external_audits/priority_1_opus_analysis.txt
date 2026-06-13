@@ -1,0 +1,279 @@
+================================================================================
+GREENLIGHT RELEASE READINESS — DUAL AI REVIEW ANALYSIS
+Validated against actual codebase on 2026-05-30
+================================================================================
+
+PART 1: CLAUDE OPUS 4.8 REVIEW — VALIDATED FINDINGS
+================================================================================
+
+Category 1: Runtime Correctness Bugs (confirmed real, silently masked)
+
+  ✅ trigger_execution undefined — CONFIRMED. scheduler_loop calls it at
+     server.py:903, it's only referenced in test file comments. The cron
+     scheduler fires but silently NameErrors inside try/except in 
+     the loop. EFFECT: scheduled test runs never execute.
+
+  ✅ _ensure_recordings_indexes undefined — CONFIRMED. Called at 
+     server.py:734, never defined. Recordings TTL index never created.
+     Silent (swallowed).
+
+  ✅ _ensure_orgs_admin_indexes undefined — CONFIRMED. Called at 
+     server.py:748, never defined. org_invites/user_prefs indexes never
+     created. Silent.
+
+  ✅ deepcopy without import copy in runner/step_executor.py:94 — 
+     CONFIRMED. File has no `from copy import deepcopy` or `import copy`.
+     Line 94 calls `out = deepcopy(case)`. This is the main _apply_dataset
+     function used for every data-driven test case. WILL NameError.
+
+  ⚠️ STORAGE undefined at step_executor:837 — CONFIRMED. Visual diff
+     code path references STORAGE which is defined in test_runner.py,
+     not imported in step_executor.py. Visual assertion feature broken.
+
+  ⚠️ env_vars at test_runner:354 — CONFIRMED but narrow. Only affects
+     pure-API case path. env_vars is assigned at line 515, used at 354
+     before assignment in that specific branch.
+
+  ❌ api_endpoints at journey_crawler:2989 — LIKELY FALSE POSITIVE.
+     api_endpoints is assigned at line 917 in the same try block, well
+     before line 2989. The review likely missed the assignment.
+
+Category 2: Dead Code / Incomplete Refactors
+
+  ⚠️ runner/self_heal.py — REVIEW MISCHARACTERIZED. The file is NOT 
+     orphaned dead code. test_runner.py actively imports _read_control,
+     _attempt_semantic_recovery, _self_heal_failed_cases, _find_case,
+     _attempt_ai_selector_heal from it. The issue is that functions 
+     INSIDE self_heal.py call _run_step, launch_chromium, is_headless,
+     _now_iso, _SELECTOR_HEAL_SYSTEM WITHOUT importing them. These
+     code paths WILL NameError when the self-heal path fires. It's
+     live broken code, not dead code. Worse than the review states.
+
+  ✅ Duplicate plans routers — CONFIRMED. routes/plans.py (13.9 KB) 
+     and routes/projects/plans.py (6.9 KB) both exist. Need verification
+     of whether both are mounted intentionally.
+
+  ✅ _migrate_plans_on_startup stub — CONFIRMED. Empty function with
+     docstring saying "original implementation was removed." Harmless
+     but noise.
+
+  ✅ Deprecated Classic timeline — Substantial but cosmetic.
+
+Category 3-6 items are engineering hygiene, accurately described but
+not product-critical.
+
+================================================================================
+PART 2: GPT 5.5 REVIEW — VALIDATED FINDINGS
+================================================================================
+
+P0 — Release Blockers
+
+  1. Backend cold start/restart 502
+     Rating: PLAUSIBLE (runtime observation, can't code-validate)
+     The startup sequence does heavy work (migrations, Chromium bootstrap,
+     worker pool init) in @app.on_event("startup"), and FastAPI won't 
+     serve requests until startup completes. The health endpoint comment
+     says it "does not block on slow startup work" but that's incorrect —
+     the app isn't reachable until startup finishes.
+
+  2. Runtime NameError risks
+     Rating: CONFIRMED (already validated in Part 1 above)
+     self_heal.py has real undefined imports. Cleanup needed.
+
+  3. Global Settings APIs writable by any authenticated user
+     Rating: ✅ CONFIRMED — HIGH SEVERITY
+     routes/settings.py has NO admin dependency, NO org scoping, NO role
+     check. Any authenticated user can:
+     - Change the OpenRouter API key (settings_put, clear_openrouter_key)
+     - Change the AI model (settings_put)
+     - Change the Resend email key (settings_put, clear_resend_key)
+     - Change digest settings (settings_put)
+     The router has no dependencies=[Depends(require_admin)] or similar.
+     JWT middleware ensures user IS authenticated, but any user can 
+     mutate global platform config.
+
+  4. Live execution streams weak/missing auth
+     Rating: ✅ CONFIRMED — MIXED SEVERITY
+     - /ws/screenshots/{execution_id} — NO auth check. Anyone who knows
+       an execution_id can stream screenshots via WebSocket. CONFIRMED.
+     - /ws/vnc/{execution_id} — Only checks if VNC port exists, NOT if
+       the requester owns the execution. CONFIRMED.
+     - /api/executions/{id}/events (SSE) — NO auth check! No request
+       param, no _exec_access, no RBAC. Completely open. CONFIRMED.
+     - /api/executions/{id}/events-history — Same, NO auth. CONFIRMED.
+     - /api/executions/{id}/timeline — HAS auth via resolve_project_for_user.
+       The review's claim about timeline being public is WRONG.
+     Summary: SSE events, screenshots WebSocket, and VNC WebSocket all
+     lack auth. Timeline and most REST execution endpoints have RBAC.
+
+  5. SSRF via arbitrary target URLs
+     Rating: ✅ CONFIRMED — REAL BUT MITIGATED
+     ProjectIn.url is just str, no server-side validation. DNS resolution
+     and redirect following during crawl don't block internal IPs.
+     An API-level attacker could point Greenlight's browser at 
+     http://169.254.169.254/ (AWS metadata) or localhost services.
+     Frontend onboarding validates URL shape, but backend API bypasses that.
+
+  6. Demo seed accounts and secrets in active config
+     Rating: CANNOT VALIDATE (env not tracked)
+     The .env file is not in git (good). No way to confirm what's active
+     in the running environment. The concern is reasonable for any
+     pre-launch checklist.
+
+P1 — High Priority Before Launch
+
+  7. SSO buttons broken/misleading
+     Rating: ✅ CONFIRMED
+     - auth_routes.py has /auth/sso/google/start but only returns whether
+       Google is configured, no actual redirect flow.
+     - /api/auth/sso/providers — NO ROUTE EXISTS. Returns 404.
+     - /api/auth/sso/github/start — NO ROUTE EXISTS. Returns 404.
+     Frontend shows Google/GitHub SSO buttons. They are dead ends.
+
+  8. Project template picker wired incorrectly
+     Rating: ✅ CONFIRMED — ACTUAL BUG
+     Backend /project-templates returns: {"templates": [...]}
+     Frontend Projects.jsx: .then((d) => setTemplates(d || []))
+     This sets templates = {"templates": [...]} (an object), then:
+     templates.length → undefined (objects don't have .length)
+     templates.map(...) → "templates.map is not a function" or never renders
+     FIX: setTemplates(d.templates || [])
+
+  9. Important backend tests skipped by default
+     Rating: ✅ CONFIRMED
+     pytest.ini: addopts = -m "unit and not live and not slow and not..."
+     Integration tests require --override-ini="addopts=" to run.
+     Running `pytest` bare runs only unit tests, skipping auth/RBAC/
+     integration suites. This is documented but dangerous for release.
+
+  10. Authenticated routes lack business-level RBAC
+      Rating: ✅ CONFIRMED — REAL GAPS
+      - /storage/local/{key:path} — path traversal checked, but no ownership
+        check on the artifact. Any authenticated user can read files.
+      - /storage/test-write — NO auth check at all. Writes to disk.
+      - /discoveries/{disc_id}/accept — No org/project membership check.
+        Finds discovery by ID globally, modifies plan.
+      - /discoveries/{disc_id}/reject — Same, no access control.
+      - /digest/global/test — Triggers global digest email. No admin guard.
+      - /admin/workers — Named "admin" but has NO admin dependency.
+        Returns pool snapshot to any authenticated user.
+
+  11. Marketing promises exceed implementation
+      Rating: ✅ CONFIRMED
+      - Jira webhook → 501 Not Implemented (documented as deferred)
+      - Linear webhook → 501 Not Implemented (documented as deferred)
+      - GitHub top-level webhook → 501 Not Implemented (deferred)
+      - SSO buttons shown but not functional (see #7)
+
+  12. Registration/onboarding can be abused
+      Rating: ✅ CONFIRMED
+      - auth_routes.py: register_user() returns session immediately
+      - No email verification step
+      - No registration rate limiting visible
+      - Auth docstring admits: "Free — no email verification yet"
+      - Onboarding wizard has a 1-free-run cap, but registration itself
+        is wide open.
+
+P2 — Medium Priority / Launch Polish
+
+  13. 401 console errors on landing page
+      Rating: PLAUSIBLE (frontend concern, can't validate from backend alone)
+      /api/auth/me returning 401 for unauthenticated visitors is 
+      expected behavior. The noise is a frontend issue.
+
+  14. Startup comments don't match behavior
+      Rating: ✅ CONFIRMED
+      Health endpoint docstring: "Not block on slow startup work"
+      Reality: App unreachable until startup completes. Comment is wrong.
+
+  15. CORS dangerous fallback
+      Rating: ✅ CONFIRMED — REAL RISK
+      When CORS_ORIGINS is unset or "*", code falls back to:
+        allow_origin_regex=r"https?://.*"
+      With allow_credentials=True. This means ANY origin can make
+      credentialed requests (cookies, sessions). In production this
+      is a significant misconfiguration risk.
+
+  16. Secret encryption fails open
+      Rating: ✅ CONFIRMED
+      crypto_service.py encrypt_secret():
+        if not f:
+            logger.warning("AUTH_ENCRYPTION_KEY not set — storing secret in plaintext")
+            return plaintext
+      No AUTH_ENCRYPTION_KEY → secrets stored in plaintext with just
+      a warning. Should fail closed in production.
+
+================================================================================
+PART 3: COMBINED PRIORITY ORDER (PRODUCT-FIRST)
+================================================================================
+
+TIER 1 — These break core product promises or create security holes TODAY
+
+  1. trigger_execution undefined → Scheduler is dead. Cron runs never fire.
+  2. deepcopy missing import → Data-driven tests crash. Main feature path.
+  3. self_heal.py missing imports → Self-heal (headline feature) is broken.
+  4. Global settings writable by any user → Security/RBAC gap. Any user can
+     change the AI model or API key for the whole platform.
+  5. SSE/screenshots/VNC streams lack auth → Any execution ID leaks data.
+
+TIER 2 — User-visible bugs and onboarding friction
+
+  6. SSO buttons on login → Show but don't work. Bad first impression.
+  7. Template picker mismatch → Templates never render. Onboarding dead end.
+  8. SSRF risk → Needs server-side URL validation before public launch.
+
+TIER 3 — Engineering reliability
+
+  9. _ensure_recordings_indexes / _ensure_orgs_admin_indexes → Missing TTL
+     indexes. Storage grows unbounded.
+  10. STORAGE undefined in visual diff path → Niche feature broken.
+  11. Narrow 319 broad excepts → These are hiding problems, not efficiency.
+  12. pytest default excludes integration tests → Release confidence is low.
+
+TIER 4 — Pre-launch configuration & polish
+
+  13. Disable demo seeding, rotate keys, set up prod admin account
+  14. Fix CORS fallback for production
+  15. Make encryption fail-closed in prod
+  16. Add RBAC to /storage, /discoveries, /admin/workers, /digest paths
+  17. Hide 501 routes or mark clearly as "coming soon"
+  18. Add registration rate limiting
+
+================================================================================
+BOTH REVIEWS AGREE ON
+
+  - Runtime NameErrors exist (7+ undefined names) masked by broad excepts
+  - self_heal.py has real issues (disagree on severity but agree on existence)
+  - Missing TTL indexes
+  - Broad exception swallowing is the root cause hiding bugs
+  - Tests are good but integration suite isn't run by default
+  - God files exist (journey_crawler.py 3,342 LOC)
+
+GPT 5.5 CAUGHT THINGS OPUS MISSED
+
+  - Global settings writable by any authenticated user (P0 security)
+  - SSE/screenshots/VNC WebSocket streams have no auth
+  - Template picker frontend/backend mismatch (actual bug)
+  - SSO buttons broken
+  - SSRF risk (no server-side URL validation)
+  - CORS dangerous fallback with credentials
+  - Encryption fails open
+  - Registration has no rate limiting or email verification
+
+OPUS CAUGHT THINGS GPT 5.5 MISSED OR UNDERSTATED
+
+  - deepcopy import severity (breaks main data-driven test path)
+  - Duplicate plans routers
+  - Phase comment cruft (154 backend + 96 frontend references)
+  - Deprecated Classic timeline artifacts
+  - _migrate_plans_on_startup stub
+
+================================================================================
+VERDICT: Both reviews are ~85% accurate. GPT 5.5 found more security/
+launch-readiness issues (auth gaps, SSO, SSRF, CORS). Opus found more
+code-quality issues (dead code, cruft, refactor artifacts). Neither is
+sufficient alone — combined they give a complete picture.
+
+Product readiness: NOT READY for public launch. The scheduler is dead,
+self-heal is broken, data-driven tests crash, and global settings have
+no access control. These need fixing before any public exposure.

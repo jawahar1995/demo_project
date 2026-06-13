@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /changelog
+Allow: /cicd
+Disallow: /dashboard
+Disallow: /projects
+Disallow: /settings
+Disallow: /support
+Disallow: /api/
+
+# Always-fresh sitemap regenerated on every changelog update.
+Sitemap: /api/seo/sitemap.xml

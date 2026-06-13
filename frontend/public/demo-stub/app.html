@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenlight Demo — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="demo-header">
+    <strong data-testid="demo-app-title">Acme Billing Dashboard</strong>
+    <span id="user-label">Signed in as demo</span>
+  </header>
+  <main class="demo-shell">
+    <div class="panel">
+      <h2>Invoices</h2>
+      <p class="lead">Run Greenlight against these controls — create an invoice or open settings.</p>
+      <button type="button" id="cta-primary" data-testid="demo-cta-primary">Create invoice</button>
+      <button type="button" id="cta-secondary" class="secondary" data-testid="demo-cta-secondary">Open settings</button>
+      <a class="btn secondary" href="login.html" data-testid="demo-logout">Sign out</a>
+      <p id="status" aria-live="polite" data-testid="demo-status"></p>
+      <div id="settings-panel" class="settings-panel" data-testid="demo-settings-panel">
+        <h3>Workspace settings</h3>
+        <label for="notify-email">Notification email</label>
+        <input id="notify-email" type="email" placeholder="you@company.com" />
+        <button type="button" id="save-settings" data-testid="demo-save-settings">Save settings</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Quick actions</h4>
+      <p class="lead">Secondary surface for navigation-style test steps.</p>
+      <a class="btn" href="settings.html" data-testid="demo-link-settings-page">Full settings page</a>
+    </div>
+    <footer class="demo-foot">
+      <a href="/demo">Greenlight demo hub</a>
+    </footer>
+  </main>
+  <script>
+    if (!sessionStorage.getItem("demo_stub_session")) {
+      window.location.replace("login.html");
+    }
+    document.getElementById("cta-primary").onclick = function () {
+      document.getElementById("status").textContent = "Invoice #1042 draft created (demo).";
+    };
+    document.getElementById("cta-secondary").onclick = function () {
+      document.getElementById("settings-panel").classList.add("open");
+      document.getElementById("status").textContent = "Settings drawer opened (demo).";
+    };
+    document.getElementById("save-settings").onclick = function () {
+      document.getElementById("status").textContent = "Settings saved (demo).";
+    };
+  </script>
+</body>
+</html>

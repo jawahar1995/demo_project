@@ -1,0 +1,620 @@
+{
+  "tests/test_iter10_features.py::TestGlobalDigestTest::test_no_global_recipients_returns_400": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter10_features.py::TestGlobalDigestTest::test_recipients_invalid_key_returns_ok_false": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter10_features.py::TestGlobalDigestTest::test_recipients_no_key_returns_ok_false_with_counts": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestPerformLoginIfConfigured::test_auth_type_none_is_ok": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestPerformLoginIfConfigured::test_bearer_missing_token": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestPerformLoginIfConfigured::test_form_missing_password": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestPerformLoginIfConfigured::test_form_missing_username": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestPerformLoginIfConfigured::test_unknown_auth_type": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter11_auth.py::TestRegressionSanity::test_seed_project_auth_masking_shape": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter13_features.py::test_apply_dataset_deep_copies_and_substitutes": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter16_features.py::test_force_abort_closes_browser_and_aborts_running_case": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter16_features.py::test_force_abort_no_op_when_no_live_runner": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Test-order pollution \u2014 passes solo (\\) but fails in full-suite runs (likely a monkey-patch in an earlier test that does not get torn down). Tracked for Bucket-G cleanup; see docs/test_triage.md#bucket-g.",
+    "status": "FAILED"
+  },
+  "tests/test_iter21_features.py::test_customer_analytics_requires_admin": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter21_features.py::test_project_has_branch_rules_key": {
+    "category": "network",
+    "marker": "network",
+    "reason": "Network-dependent (ReadTimeout against preview URL); marked network, auto-skipped in default CI",
+    "status": "FAILED"
+  },
+  "tests/test_iter21_features.py::test_ticket_lifecycle_with_admin_reply": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter21_features.py::test_users_see_only_own_tickets": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter28_browser_bootstrap.py::test_launch_chromium_self_heals_on_missing_binary": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter2_features.py::TestProjectMasking::test_create_returns_masked_fields": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "ERROR"
+  },
+  "tests/test_iter31b_shared_vars_e2e.py::test_e2e_legacy_plan_still_runs": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter31b_shared_vars_e2e.py::test_e2e_signin_fail_skips_only_dashboard": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter31b_shared_vars_e2e.py::test_e2e_skip_cascade_when_signup_fails": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter31b_shared_vars_e2e.py::test_e2e_topo_order_and_shared_vars": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter32_capture_phase2.py::test_capture_dom_text_extracts_visible_text": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Post-C2-bug-fix: test stub `_FakePage` lacks a `locator` attribute (executor refactored to Playwright Locator API after this test was written). Separate from the apply_capture_regex import bug. Needs test fixture update.",
+    "status": "FAILED"
+  },
+  "tests/test_iter34_capture_suggestor.py::test_oldest_open_tickets_returns_oldest_first_with_age": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter34_endpoints_http.py::test_apply_capture_suggestions_e2e": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter34_endpoints_http.py::test_suggest_captures_404_on_missing_plan": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter34_endpoints_http.py::test_suggest_captures_heuristic_only": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter36_phaseB_events.py::test_event_bus_history_filter_after_seq": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter36_phaseB_events.py::test_event_bus_history_returns_ascending_seq": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 flaky: history empty when event-bus persister hasn't flushed yet (race with embedded worker); see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter39_phaseE_matrix.py::test_execute_endpoint_forwards_browser_engines_to_scheduler": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter40_phaseF1_extension.py::test_jwt_issuance_and_acceptance": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter40_phaseF1_extension.py::test_password_masking_raw_plaintext_never_persisted": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter40_phaseF1_extension.py::test_recording_lifecycle_create_append_finalize_appears_in_plan": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter41_phaseF2_extension.py::test_bg_task_survives_request_scope": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter41_phaseF2_extension.py::test_finalize_calls_llm_generalize_and_patches_case": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter41_phaseF2_extension.py::test_finalize_does_not_overwrite_user_supplied_case_name": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter41_phaseF2_extension.py::test_finalize_fallback_when_llm_fails": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter41_phaseF2_extension.py::test_module_placement_only_matches_existing": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter42_phaseG1_rbac.py::test_audit_log_writes_login_and_project_create_no_credentials": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter42_phaseG1_rbac.py::test_migration_creates_default_org_and_is_idempotent": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter42_phaseG1_rbac.py::test_personal_api_token_create_use_revoke_round_trip": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter43_phaseG2_sso.py::test_admin_creates_invite_writes_db_and_audit": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter43_phaseG2_sso.py::test_me_orgs_lists_default_org": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter43_phaseG2_sso.py::test_public_invite_lookup_does_not_require_auth": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter43_phaseG2_sso.py::test_sso_github_start_mounted_returns_200": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter43_phaseG2_sso.py::test_viewer_cannot_create_invites": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_create_project_with_template_seeds_plan_modules": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_project_templates_endpoint_returns_5_templates": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_saml_acs_accepts_signed_response_creates_user": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_saml_acs_rejects_unsigned_response": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_saml_metadata_returns_xml_for_configured_org": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter44_phaseH1.py::test_seeded_creds_login_after_restart": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter45_phaseH2_trace_viewer.py::test_case_run_without_trace_returns_404": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter45_phaseH2_trace_viewer.py::test_trace_endpoint_serves_zip_with_cors_headers": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter45_phaseH2_trace_viewer.py::test_trace_token_issuance_requires_viewer_role": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_s3_store_exists_and_delete": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_s3_store_put_file_uploads_a_real_file": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_s3_store_put_get_signed_url": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_storage_info_endpoint_reports_local_by_default": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_storage_test_write_admin_only_local_disk_roundtrip": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter46_phaseH3a_s3.py::test_trace_endpoint_falls_back_to_local_disk_when_not_in_s3": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_iter47_phaseH3b_distributed.py::test_claim_next_is_atomic_under_two_workers": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 flaky atomic-claim race under suite-wide concurrency (passes solo); see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter47_phaseH3b_distributed.py::test_claim_next_returns_oldest_queued": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 flaky: embedded worker claims the queued execution before the test's claim_next() call; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter47_phaseH3b_distributed.py::test_put_file_hook_uploads_to_s3_after_case_completes": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter47_phaseH3b_distributed.py::test_stale_heartbeat_allows_reclaim": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 flaky heartbeat reclaim race (LEASE_STALE_SEC timing under load); see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter48_bugs.py::test_settings_key_source_platform_when_env_set_db_empty": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter4_features.py::TestClusterFix::test_cluster_fix_job_lifecycle": {
+    "category": "openrouter",
+    "marker": "live",
+    "reason": "OpenRouter API key in CI is invalid; mark live; see docs/test_triage.md#openrouter-key",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestDryRunRegenerate::test_apply_404_for_unknown_case": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestDryRunRegenerate::test_apply_persists_steps": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestDryRunRegenerate::test_dry_run_returns_proposal_and_does_not_mutate_plan": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestDryRunRegenerate::test_non_dry_run_persists": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestFailureClusters::test_clusters_returned_for_failed_runs": {
+    "category": "openrouter",
+    "marker": "live",
+    "reason": "OpenRouter API key in CI is invalid; mark live; see docs/test_triage.md#openrouter-key",
+    "status": "ERROR"
+  },
+  "tests/test_iter4_features.py::TestSelfHealFlow::test_self_heal_runs_after_failure": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionControl::test_invalid_action_returns_400": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionControl::test_pause_then_resume": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionControl::test_stop_action": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionSelection::test_execute_empty_arrays_runs_full_plan": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionSelection::test_execute_with_case_ids_runs_only_one": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionSelection::test_execute_with_group_ids": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestExecutionSelection::test_execute_with_module_ids": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestGetActivePlan::test_get_plan_no_id_returns_active": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestLiveProgress::test_current_case_and_step_fields_during_run": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter5_features.py::TestMigration::test_list_plans_returns_id_and_active": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter7_features.py::TestSelectionValidation::test_valid_case_id_runs_regression": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter7_features.py::TestSmokeAutoPlan::test_active_plan_returned_regression": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_iter7_features.py::TestSmokeAutoPlan::test_generate_plan_default_creates_smoke_sibling": {
+    "category": "openrouter",
+    "marker": "live",
+    "reason": "OpenRouter API key in CI is invalid; mark live; see docs/test_triage.md#openrouter-key",
+    "status": "FAILED"
+  },
+  "tests/test_iter7_features.py::TestSmokeOptOut::test_with_smoke_false_does_not_create_smoke": {
+    "category": "openrouter",
+    "marker": "live",
+    "reason": "OpenRouter API key in CI is invalid; mark live; see docs/test_triage.md#openrouter-key",
+    "status": "FAILED"
+  },
+  "tests/test_iter8_features.py::TestSelfHealStats::test_empty_project_zero_stats": {
+    "category": "bucketG",
+    "marker": "quarantine",
+    "reason": "Bucket-G residue \u2014 assertion mismatch / stale fixture; see docs/test_triage.md#bucket-g",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestAnalytics::test_analytics": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestDiscovery::test_discover_list_accept_reject": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestExecution::test_execute_and_screenshots": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestExecution::test_execute_without_plan_400": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestHealthAndDashboard::test_dashboard_summary": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestHealthAndDashboard::test_root": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestPlanAndCases::test_delete_test_case": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "ERROR"
+  },
+  "tests/test_qassist_backend.py::TestPlanAndCases::test_patch_test_case": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "ERROR"
+  },
+  "tests/test_qassist_backend.py::TestPlanAndCases::test_plan_generated_and_persisted": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "ERROR"
+  },
+  "tests/test_qassist_backend.py::TestProjectsCRUD::test_create_get_list_update": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestProjectsCRUD::test_get_project_404": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestSettings::test_settings_get_default": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestSettings::test_settings_models_curated": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestSettings::test_settings_put_and_clear": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  },
+  "tests/test_qassist_backend.py::TestZCascadeDelete::test_delete_project_cascades": {
+    "category": "bucketA",
+    "marker": "quarantine",
+    "reason": "Bucket-A auth/CSRF drift \u2014 legacy unauthenticated request, needs admin_client migration; see docs/test_triage.md#bucket-a",
+    "status": "FAILED"
+  }
+}

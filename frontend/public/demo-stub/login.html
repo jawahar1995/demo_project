@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenlight Demo — Sign in</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-shell">
+    <span class="demo-badge">Greenlight demo stub</span>
+    <div class="card" data-testid="demo-login-card">
+      <h1>Acme Billing — Sign in</h1>
+      <p class="lead">
+        Static app for onboarding and Product Hunt. Greenlight tests this page —
+        not your production URL on day one.
+      </p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          value="demo"
+          placeholder="Username"
+          aria-label="Username"
+          title="Username"
+          data-testid="demo-login-username"
+        />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          value="demo-secret"
+          placeholder="Password"
+          aria-label="Password"
+          title="Password"
+          data-testid="demo-login-password"
+        />
+        <button type="submit" id="login-button" data-testid="demo-login-submit">Sign in</button>
+      </form>
+      <p class="hint">Credentials: demo / demo-secret</p>
+    </div>
+    <footer class="demo-foot">
+      Part of <a href="/demo">Greenlight demo flow</a> ·
+      <a href="/">Back to marketing site</a>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var u = document.getElementById("username").value.trim();
+      var p = document.getElementById("password").value;
+      if (u === "demo" && p === "demo-secret") {
+        sessionStorage.setItem("demo_stub_session", "1");
+        window.location.href = "app.html";
+      } else {
+        alert("Use demo / demo-secret");
+      }
+    });
+  </script>
+</body>
+</html>

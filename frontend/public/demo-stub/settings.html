@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenlight Demo — Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="demo-header">
+    <strong>Acme Billing — Settings</strong>
+    <a class="btn secondary" href="app.html" style="margin:0" data-testid="demo-back-dashboard">Back to dashboard</a>
+  </header>
+  <main class="demo-shell">
+    <div class="card" data-testid="demo-settings-page">
+      <h1>Account preferences</h1>
+      <p class="lead">Extra page for multi-step crawl demos.</p>
+      <label for="company">Company name</label>
+      <input id="company" type="text" value="Acme Demo Co" />
+      <button type="button" id="apply-settings" data-testid="demo-apply-settings">Apply changes</button>
+      <p id="status" class="hint" aria-live="polite"></p>
+    </div>
+  </main>
+  <script>
+    if (!sessionStorage.getItem("demo_stub_session")) {
+      window.location.replace("login.html");
+    }
+    document.getElementById("apply-settings").onclick = function () {
+      document.getElementById("status").textContent = "Preferences applied (demo).";
+    };
+  </script>
+</body>
+</html>

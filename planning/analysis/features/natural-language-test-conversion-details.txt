@@ -1,0 +1,28 @@
+# Feature: Natural Language to Test Conversion (NL2Test)
+
+## Objective
+Allow QA engineers, product managers, or developers to write test cases in plain English (Gherkin or free-form text) and have the QA agent automatically translate them into executable, structured test steps or code.
+
+## Competitor Benchmark
+- **Katalon Studio**: Offers "BDD to Keyword" conversion, translating Gherkin scenarios into executable keywords.
+- **Cypress AI / various LLM wrappers**: Translate plain text prompts directly into Playwright/Cypress code blocks.
+
+## Detailed Workflow
+1. **Input**: User provides a natural language description (e.g., "As a user, I want to log in with invalid credentials so that I see an error message.").
+2. **Intent Parsing**: 
+   - QA agent (powered by an LLM) parses the text to identify: Actor, Action, Target Element, and Expected Outcome.
+   - Agent maps these to known application entities (e.g., "log in" -> `/login` route, "invalid credentials" -> `test@test.com` / `wrongpass`).
+3. **Step Generation**: Agent generates a structured sequence of actions:
+   - `navigate('/login')`
+   - `fill('#email', 'test@test.com')`
+   - `fill('#password', 'wrongpass')`
+   - `click('#submit')`
+   - `assertVisible('.error-message', 'Invalid credentials')`
+4. **Context Enrichment**: Agent cross-references the application's DOM or existing page object models to ensure the generated selectors are accurate.
+5. **Output**: Agent presents the generated test in the chosen format (e.g., Playwright script, Gherkin feature file, or internal agent workflow JSON) for user review and execution.
+
+## Implementation & Testing Checklist
+- [ ] Build a prompt template that forces the LLM to output structured, deterministic test steps (e.g., JSON schema or specific code format) rather than free-form text.
+- [ ] Provide the agent with a "context window" of the current page's DOM or a Page Object Model (POM) dictionary to prevent hallucinated selectors.
+- [ ] Test Case: Provide a vague prompt ("Test the search bar"). Verify the agent asks clarifying questions or generates a sensible default (e.g., searching for a known product and asserting results appear).
+- [ ] Test Case: Provide a complex prompt with conditional logic ("If the user is admin, click X, else click Y"). Verify the agent generates the correct conditional branching in the test code.

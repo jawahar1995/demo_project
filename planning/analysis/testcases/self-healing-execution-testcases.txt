@@ -1,0 +1,40 @@
+# Test Plan: Self-Healing Test Execution
+
+## Test Group: Locator Degradation & Recovery
+**Objective**: Verify the agent can detect failed selectors and successfully recover using alternative attributes without human intervention.
+
+### Test Cases
+- **TC-SH-001 (High)**: ID/Class Attribute Change
+  - **Steps**: 
+    1. Record/create a test clicking a button with `id="submit-btn"`.
+    2. Modify the application code to change the ID to `id="submit-button-new"`.
+    3. Execute the original test.
+  - **Expected Result**: Test initially fails to find `#submit-btn`. Agent evaluates alternatives (e.g., text content "Submit", parent container), finds the new element, executes the click, passes the test, and logs a "Healed" event.
+- **TC-SH-002 (High)**: DOM Restructuring
+  - **Steps**: 
+    1. Test relies on a specific DOM hierarchy (e.g., `div.form > input`).
+    2. Wrap the input in a new parent `div.wrapper`.
+    3. Execute the test.
+  - **Expected Result**: Agent uses proximity or attribute-based fallback scoring to locate the input and successfully interacts with it.
+- **TC-SH-003 (Critical)**: False Positive Prevention (Confidence Threshold)
+  - **Steps**: 
+    1. Test targets a "Delete" button.
+    2. Add a new "Cancel" button with similar styling and adjacent DOM position, but remove the "Delete" button entirely.
+    3. Execute the test.
+  - **Expected Result**: Agent calculates a low confidence score for the "Cancel" button, refuses to auto-heal, and correctly fails the test with a clear "Element not found" error.
+
+## Test Group: Healing Persistence & Reporting
+**Objective**: Verify that healed locators are properly reported and can be persisted to prevent future failures.
+
+### Test Cases
+- **TC-SH-004 (Medium)**: Healing Report Generation
+  - **Steps**: Trigger a successful auto-heal during a CI/CD run.
+  - **Expected Result**: The test report clearly marks the test as "Passed (Healed)" and provides a diff of the old vs. new selector.
+- **TC-SH-005 (Medium)**: Auto-Update Proposal
+  - **Steps**: After a successful heal, check the agent's memory or script repository.
+  - **Expected Result**: Agent proposes a permanent update to the test script or Page Object Model with the new, stable selector, awaiting user approval.
+
+## Architecture & Design Evaluation Checkpoints
+- [ ] **Scoring Algorithm**: Is the fallback selector scoring algorithm deterministic and transparent? Can we easily adjust weights (e.g., `data-testid` = 100pts, text = 50pts, DOM proximity = 20pts)?
+- [ ] **Performance Overhead**: Does the healing evaluation add significant latency to test execution? Is it only triggered on failure, or is there a pre-flight validation step?
+- [ ] **Safety & Rollback**: Is there a mechanism to easily revert a "healed" selector if the AI makes a mistake and the user approves it?

@@ -1,0 +1,26 @@
+# User Journey: Third-Party Integration & Webhook Validation
+
+## Persona: Backend Developer / Integration Engineer
+## Objective: Reliably test application behavior in response to external third-party events (e.g., Stripe payment success, Twilio SMS delivery, GitHub webhook) without relying on flaky, rate-limited, or complex external sandbox environments.
+
+## Competitive Benchmark
+- **Competitors (Traditional Mocking)**: Require developers to manually write complex mock servers, manage webhook tunneling tools (like ngrok), or rely on brittle, shared sandbox accounts that get depleted or changed by third parties.
+- **Greenlight Advantage**: AI-driven, ephemeral webhook catchers and third-party simulators that are automatically provisioned, configured, and torn down as part of the test lifecycle.
+
+## Step-by-Step User Journey
+1. **Integration Mapping**: Developer tells Greenlight: "I need to test the flow where a user's subscription is upgraded after a successful Stripe webhook."
+2. **Ephemeral Endpoint Generation**: Greenlight automatically provisions a unique, temporary webhook URL (e.g., `https://hook.greenlight.ai/temp-xyz-123`) and injects it into the test environment's configuration.
+3. **Triggering the Flow**: The test executes the UI/API steps that initiate the third-party action (e.g., clicking "Upgrade Subscription" in the app).
+4. **AI Payload Simulation**: Instead of waiting for a real Stripe event, the Greenlight agent intercepts the outbound request to Stripe, and *simulates* the corresponding inbound webhook payload (e.g., `invoice.payment_succeeded`) to the ephemeral endpoint, matching the schema of the real third-party API.
+5. **Reaction Verification**: The agent then queries the application's database or UI to verify the expected reaction occurred (e.g., "User role is now 'Premium'").
+6. **Automatic Teardown**: The test completes, and the ephemeral webhook endpoint is instantly destroyed, leaving no security exposure or cleanup overhead.
+
+## System Expectations (Must Work)
+- [ ] **Schema-Accurate Simulation**: The simulated third-party payloads must strictly adhere to the official, versioned API schemas of the target provider (e.g., Stripe, Auth0) to ensure the test is realistic.
+- [ ] **Dynamic Payload Mutation**: The AI must be able to easily mutate the simulated payload to test edge cases (e.g., "Simulate a Stripe webhook with a `payment_failed` status instead of `succeeded`").
+- [ ] **Zero-Config Tunneling**: The ephemeral webhook endpoint must be publicly routable to the local or staging test environment without requiring the user to set up ngrok or similar tools.
+- [ ] **Auditability**: Every simulated third-party interaction must be logged with the exact payload sent and received, allowing developers to replay the exact webhook if needed.
+
+## Success Metrics
+- Reduction in test flakiness caused by third-party sandbox downtime: > 95%.
+- Time required to set up a new third-party integration test: Reduced from hours to < 5 minutes.

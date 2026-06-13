@@ -1,0 +1,25 @@
+# User Journey: Test Data Management & Synthetic Data Generation
+
+## Persona: SDET / QA Engineer
+## Objective: Generate, manage, and inject realistic, safe, and compliant test data dynamically without relying on fragile hardcoded values or production database dumps.
+
+## Competitive Benchmark
+- **Competitors (Traditional Frameworks)**: Rely on static CSV/JSON files or complex database seeding scripts that break when schemas change or require manual maintenance.
+- **Greenlight Advantage**: AI-driven synthetic data generation that understands the application's schema and business logic, generating context-aware, valid data on the fly, with automatic PII masking.
+
+## Step-by-Step User Journey
+1. **Schema Analysis**: SDET points Greenlight to the application's database schema or API Swagger/OpenAPI spec.
+2. **Data Policy Definition**: SDET defines rules via natural language: "Generate valid US emails, passwords with 1 special character, and ensure the user is over 18."
+3. **Dynamic Injection**: During test creation, the AI agent automatically replaces hardcoded values (e.g., "test@test.com") with dynamic synthetic data generators (e.g., `generateEmail({domain: 'test.com', age: '>18'})`).
+4. **Stateful Data Handling**: For multi-step tests (e.g., create user -> login as user), the agent automatically passes the generated data (e.g., the new user's ID or email) from the creation step to the login step via context variables.
+5. **Teardown & Cleanup**: After the test run, Greenlight automatically triggers a cleanup script or API call to delete the generated test accounts, leaving the staging environment pristine.
+
+## System Expectations (Must Work)
+- [ ] **Context-Aware Generation**: Synthetic data must pass the application's own validation rules (e.g., generating a phone number that matches the specific country format expected by the app).
+- [ ] **State Management**: The platform must seamlessly handle variable passing between test steps without requiring complex global variable management from the user.
+- [ ] **PII & Compliance Safety**: The system must guarantee that no real production PII is ever used in staging/test environments, enforcing synthetic generation by default.
+- [ ] **Automatic Cleanup**: Orphaned test data must not accumulate. The teardown phase must be as reliable as the setup phase.
+
+## Success Metrics
+- Reduction in test failures due to "data already exists" or "invalid format" errors: > 90%.
+- Time spent maintaining test data scripts: Reduced to near zero.

@@ -1,0 +1,28 @@
+# Next-Gen Feature: Conversational Root-Cause Copilot
+
+## Objective
+Eliminate the "why did this fail?" debugging loop by providing an interactive AI copilot (in Slack, Teams, or IDE) that instantly analyzes test failures, identifies the root cause, and proposes an actionable fix or PR.
+
+## User Journey
+1. **Failure Notification**: A CI pipeline fails. Greenlight posts a message in the team's Slack channel: "Test `checkout.spec.ts` failed in PR #452."
+2. **Conversational Query**: Developer replies in the thread: "@greenlight why did this fail?"
+3. **Deep Analysis**: The copilot agent fetches the test code, the console logs, the network trace, and the DOM snapshot at the time of failure.
+4. **Root Cause Explanation**: Copilot replies: "The test failed because the 'Place Order' button was disabled. Network trace shows the `/api/inventory` call returned a 500 error, causing the frontend to disable the button."
+5. **Actionable Resolution**: Copilot provides two options: "1. Generate a mock for the inventory API in this test. 2. Open a Jira ticket for the backend 500 error." Developer clicks "1", and the copilot generates the code fix and opens a PR.
+
+## Test Groups & Cases
+
+### Test Group: Context Aggregation & Analysis
+- **TC-COP-001 (Critical)**: Multi-Source Log Parsing
+  - **Pre-condition**: A test fails due to a network timeout.
+  - **Steps**: Ask the copilot "@greenlight analyze failure for test X".
+  - **Expected Result**: Copilot correctly correlates the test failure with the specific network timeout in the HAR/log file and explains it in plain English.
+- **TC-COP-002 (High)**: Actionable Code Fix Generation
+  - **Pre-condition**: Test fails due to a missing `await` in an async Playwright call.
+  - **Steps**: Ask the copilot to fix the issue.
+  - **Expected Result**: Copilot provides the exact code snippet with the `await` added, explains why it was missing, and offers to create a PR.
+
+## AI Implementation Guidance (Prompt for Builder Agent)
+- **RAG Architecture**: Implement Retrieval-Augmented Generation. Index the codebase, test files, and historical failure resolutions. When a failure occurs, retrieve the specific test file and relevant application code.
+- **Tool Use**: Equip the copilot agent with specific tools: `get_test_logs(test_id)`, `get_dom_snapshot(test_id)`, `get_network_trace(test_id)`, `create_github_pr(title, body, branch)`.
+- **Prompt Strategy**: "You are an expert SDET. Analyze the provided test code, failure message, and DOM snapshot. Identify the root cause. If it's a test flakiness issue, provide the corrected code. If it's an app bug, describe the bug and suggest an API mock to unblock the test."

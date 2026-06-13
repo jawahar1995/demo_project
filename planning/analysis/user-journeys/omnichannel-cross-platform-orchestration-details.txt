@@ -1,0 +1,26 @@
+# User Journey: Omnichannel & Cross-Platform End-to-End Orchestration
+
+## Persona: Senior SDET / Product QA Lead
+## Objective: Validate complex, real-world user journeys that span multiple platforms (e.g., Web, Mobile App, Email, SMS) within a single, coordinated test execution.
+
+## Competitive Benchmark
+- **Competitors (Single-Surface Tools)**: Force teams to write separate, disjointed tests for web (Playwright) and mobile (Appium), making it nearly impossible to verify a flow like "Sign up on Web -> Verify via SMS -> Complete setup in Mobile App".
+- **Greenlight Advantage**: A unified orchestration engine that can spin up and coordinate a web browser, a mobile emulator, and an email/SMS inbox simulator simultaneously, passing state between them.
+
+## Step-by-Step User Journey
+1. **Journey Definition**: SDET defines a cross-platform flow in natural language: "User registers on the web portal, receives a 6-digit SMS, and enters it in the iOS mobile app to verify their account."
+2. **Environment Provisioning**: Greenlight orchestrates the spin-up of three parallel contexts: a Chrome browser, an iOS Simulator, and a virtual phone number inbox.
+3. **Web Execution**: The agent navigates the browser to the registration page, fills out the form using the virtual phone number, and submits.
+4. **State Handoff**: The agent pauses the web context, switches to the virtual inbox, intercepts the incoming SMS, extracts the 6-digit code, and stores it in a shared test variable.
+5. **Mobile Execution**: The agent switches to the iOS Simulator, opens the app, navigates to the verification screen, and inputs the extracted 6-digit code.
+6. **Final Assertion**: The agent asserts that the mobile app displays the "Account Verified" success screen, marking the entire omnichannel journey as passed.
+
+## System Expectations (Must Work)
+- [ ] **Robust State Sharing**: The platform must provide a secure, reliable mechanism for passing variables (e.g., OTPs, session tokens, user IDs) between entirely different execution contexts (Web, Mobile, API).
+- [ ] **Synchronized Timing**: The orchestration engine must handle asynchronous waits gracefully (e.g., waiting up to 60 seconds for an SMS to arrive before failing the mobile step).
+- [ ] **Unified Debugging**: When a cross-platform test fails, the dashboard must show a synchronized timeline with screenshots/logs from *all* involved contexts at the moment of failure.
+- [ ] **Resource Efficiency**: Spinning up multiple contexts should be highly optimized, avoiding the need to provision full, heavy virtual machines for each step if lighter emulators/containers suffice.
+
+## Success Metrics
+- Ability to automate previously "manual-only" cross-platform flows: > 70% of target flows.
+- Reduction in end-to-end testing cycle time for omnichannel features: > 60%.

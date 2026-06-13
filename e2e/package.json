@@ -1,0 +1,12 @@
+{
+  "name": "greenlight-e2e",
+  "private": true,
+  "description": "Smoke E2E suite for Greenlight's own UI (audit c-2). Runs against any deployed environment via GREENLIGHT_E2E_BASE_URL.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

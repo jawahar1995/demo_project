@@ -1,0 +1,26 @@
+# User Journey: Cross-Environment & Visual Regression Validation
+
+## Persona: Frontend Developer / UI/UX Designer
+## Objective: Ensure that code changes do not introduce visual regressions or break functionality across different browsers, viewports, and themes (e.g., dark mode).
+
+## Competitive Benchmark
+- **Competitors (Applitools/Percy)**: Require adding specific visual assertion code to every test, and managing baselines can become a manual, click-heavy chore.
+- **Greenlight Advantage**: Visual validation is implicitly baked into every test run. The AI automatically detects meaningful visual changes while ignoring dynamic content, requiring zero extra code from the user.
+
+## Step-by-Step User Journey
+1. **Baseline Establishment**: Developer runs the standard functional test suite. Greenlight automatically captures visual baselines (screenshots + DOM snapshots) for all major viewports (Desktop, Tablet, Mobile) and themes (Light, Dark).
+2. **Code Change**: Developer modifies the CSS of the primary CTA button, changing its color and adding a slight margin.
+3. **Automated Visual Diff**: During the next CI run, Greenlight's Visual AI compares the new renderings against the baselines.
+4. **Intelligent Filtering**: The AI ignores dynamic elements (e.g., a rotating banner ad or a live timestamp) but flags the CTA button change.
+5. **Review Dashboard**: Developer opens the Greenlight Visual Dashboard. They see a side-by-side diff with the changed regions highlighted in red.
+6. **Bulk Approval**: The developer recognizes the CTA change was intentional (part of a design system update). They click "Approve All Related", and the AI updates the baselines for this component across all 50 tests that use it.
+
+## System Expectations (Must Work)
+- [ ] **Zero-Code Visual Assertions**: Visual checks must happen automatically for every `navigate` or `waitFor` step without requiring the user to write `expect(page).toHaveScreenshot()`.
+- [ ] **High-Fidelity AI Diffing**: The Visual AI must have a near-zero false-positive rate for acceptable rendering differences (e.g., font anti-aliasing, 1px sub-pixel shifts).
+- [ ] **Dynamic Content Masking**: The system must automatically detect and mask regions with high variance (e.g., timestamps, user avatars) without requiring manual CSS selector configuration.
+- [ ] **Smart Baseline Grouping**: When a legitimate global style changes, the system must group all affected tests and allow a single "Approve" action to update all related baselines.
+
+## Success Metrics
+- False-positive visual regression rate: < 2%.
+- Time spent reviewing visual diffs per PR: < 1 minute.

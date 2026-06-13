@@ -1,0 +1,25 @@
+# Feature: Autonomous Test Generation
+
+## Objective
+Allow the QA agent to automatically explore an application, identify interactive elements, and generate robust, maintainable test scripts (e.g., Playwright, Cypress, or native agent steps) without manual scripting.
+
+## Competitor Benchmark
+- **Mabl**: Uses "auto-tests" that learn the app structure during a single manual walkthrough, automatically generating assertions and parameterized tests.
+- **Testim**: Uses AI to lock onto elements using hundreds of attributes, generating stable tests from a single recording session.
+
+## Detailed Workflow
+1. **Initialization**: User provides a starting URL and a high-level goal (e.g., "Test the user registration flow").
+2. **Exploration Phase**: 
+   - QA agent launches a headless browser.
+   - Agent navigates to the URL and performs a DOM crawl, mapping interactive elements (buttons, inputs, links) and their stable selectors (data-testid, role, aria-label).
+3. **Action Synthesis**: 
+   - Agent translates the high-level goal into a sequence of actions (click, type, navigate).
+   - Agent automatically infers necessary assertions (e.g., after clicking "Submit", assert that a success message appears or the URL changes).
+4. **Script Generation**: Agent outputs the test in the target framework (e.g., Playwright TypeScript) or saves it as a reusable agent workflow.
+5. **Validation**: Agent executes the generated test once in a sandbox environment to verify it passes.
+
+## Implementation & Testing Checklist
+- [ ] Can the agent successfully map a dynamic SPA (Single Page Application) without hardcoding XPath/CSS selectors?
+- [ ] Does the generated test include wait strategies (e.g., `waitForSelector`) to prevent flakiness?
+- [ ] Test Case: Point the agent at a sample e-commerce checkout page and verify it generates a complete, passing "add to cart" test on the first try.
+- [ ] Test Case: Verify the agent can extract and use dynamic data (e.g., generating a random email for registration).

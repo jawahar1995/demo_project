@@ -1,0 +1,94 @@
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 45%, #fff 100%);
+  color: #0f172a;
+}
+.demo-shell { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.demo-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #047857;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 0.2rem 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  padding: 1.75rem;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.08);
+}
+h1 { font-size: 1.35rem; margin: 0 0 0.35rem; }
+.lead { margin: 0 0 1.25rem; color: #475569; font-size: 0.92rem; line-height: 1.5; }
+label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.35rem; color: #334155; }
+input, textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #94a3b8;
+  margin-bottom: 0.85rem;
+  font-size: 1rem;
+  border-radius: 2px;
+}
+button, a.btn {
+  display: inline-block;
+  margin-right: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.55rem 1rem;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: 2px;
+}
+button:hover, a.btn:hover { background: #047857; }
+button.secondary { background: #fff; color: #047857; border: 1px solid #059669; }
+button.secondary:hover { background: #ecfdf5; }
+.hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-family: ui-monospace, monospace;
+}
+header.demo-header {
+  background: #064e3b;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #a7f3d0;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+#status {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: #047857;
+  min-height: 1.25rem;
+}
+.settings-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #cbd5e1;
+}
+.settings-panel.open { display: block; }
+footer.demo-foot {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+footer.demo-foot a { color: #047857; }

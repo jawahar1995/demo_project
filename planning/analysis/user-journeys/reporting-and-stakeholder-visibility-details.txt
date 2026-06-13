@@ -1,0 +1,26 @@
+# User Journey: Reporting & Stakeholder Visibility
+
+## Persona: Engineering Manager / VP of Engineering
+## Objective: Gain clear, actionable insights into product quality, test suite health, and release readiness without diving into technical logs.
+
+## Competitive Benchmark
+- **Competitors (Traditional Dashboards)**: Provide raw pass/fail percentages and long lists of test names, requiring managers to ask engineers for context on what the metrics actually mean.
+- **Greenlight Advantage**: AI-summarized, business-contextualized reporting that translates test metrics into release risk assessments and ROI.
+
+## Step-by-Step User Journey
+1. **Dashboard Access**: Engineering Manager opens the Greenlight Executive Dashboard before a major release.
+2. **High-Level Health Check**: The dashboard displays a "Release Readiness Score" (e.g., 94/100), factoring in test pass rate, code coverage of critical paths, and open flaky tests.
+3. **AI-Generated Summary**: The manager reads a plain-English summary: "The checkout flow is 100% stable. However, the new user profile page has 2 flaky tests and 1 unresolved visual regression. Risk level: Medium."
+4. **Drill-Down**: The manager clicks on "User Profile Page" to see a simplified view of the failing tests, the assigned engineers, and the estimated time to fix.
+5. **ROI Tracking**: The dashboard shows a "Time Saved" metric: "Greenlight auto-healed 14 tests this week, saving an estimated 4.5 hours of engineering time."
+6. **Action**: The manager uses the dashboard to directly ping the assigned engineer via Slack to prioritize the profile page fix before the Friday release.
+
+## System Expectations (Must Work)
+- [ ] **Business-Contextualized Metrics**: Reports must map technical test failures to business features (e.g., "Checkout Flow", "User Onboarding") rather than just file names.
+- [ ] **AI Summarization**: The executive summary must be generated dynamically per release, highlighting anomalies and risks in plain English.
+- [ ] **Real-Time Data**: Dashboard metrics must reflect the absolute latest CI/CD run, with no more than a 1-minute delay.
+- [ ] **Actionable Workflows**: The dashboard must allow direct actions, such as creating Jira tickets, assigning owners, or triggering a re-run of specific test groups.
+
+## Success Metrics
+- Stakeholder dashboard adoption rate: > 80% of engineering leadership.
+- Reduction in "status update" meetings: > 50% (due to self-serve, clear reporting).

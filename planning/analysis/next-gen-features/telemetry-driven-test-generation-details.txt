@@ -1,0 +1,28 @@
+# Next-Gen Feature: Production-Telemetry-Driven Test Generation
+
+## Objective
+Automatically generate and prioritize automated tests based on *actual* user behavior in production, ensuring the test suite reflects real-world usage patterns rather than hypothetical edge cases.
+
+## User Journey
+1. **Integration**: Admin connects Greenlight to a telemetry source (e.g., Mixpanel, Hotjar, Google Analytics, or custom backend event logs).
+2. **Path Extraction**: Greenlight agent analyzes the last 7 days of telemetry, identifying the top 5 most frequent user journeys (e.g., "Home -> Search -> Product Detail -> Add to Cart").
+3. **Test Synthesis**: Agent translates these natural language paths into executable Playwright/Cypress scripts, automatically inferring realistic test data (e.g., using actual product IDs from the telemetry).
+4. **Validation**: Agent runs the newly generated tests in a staging environment to verify they pass.
+5. **Onboarding**: Validated tests are automatically added to the CI/CD regression suite with a tag like `@generated-from-prod-telemetry`.
+
+## Test Groups & Cases
+
+### Test Group: Telemetry Ingestion & Translation
+- **TC-TEL-001 (Critical)**: Path Extraction Accuracy
+  - **Pre-condition**: Mock telemetry API returns a list of top user event sequences.
+  - **Steps**: Connect Greenlight to the mock API and trigger "Generate Tests from Telemetry".
+  - **Expected Result**: Agent correctly parses the top 3 sequences and maps them to known application routes/components.
+- **TC-TEL-002 (High)**: Realistic Data Mocking
+  - **Pre-condition**: Telemetry shows users search for "laptop" 80% of the time.
+  - **Steps**: Agent generates a search test based on this telemetry.
+  - **Expected Result**: Generated test uses "laptop" as the search query, not a generic "test123", and asserts that laptop-related results appear.
+
+## AI Implementation Guidance (Prompt for Builder Agent)
+- **Data Pipeline**: Build a secure, read-only connector for common telemetry APIs. Aggregate events into "Session Paths" (ordered arrays of page views/actions).
+- **LLM Translation**: Use an LLM with a strict JSON schema output. Input: `{"path": ["home", "search", "product"], "common_inputs": {"search_query": "laptop"}}`. Output: `{"steps": [{"action": "navigate", "target": "/"}, {"action": "fill", "target": "#search", "value": "laptop"}]}`.
+- **Safety**: Generated tests must be tagged and run in a "dry-run" mode first. Do not auto-merge into the main branch without a human-approved PR.

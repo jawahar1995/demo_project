@@ -1,0 +1,18 @@
+# Greenlight React dev server (CRA via craco)
+FROM node:20-bookworm-slim
+
+WORKDIR /app/frontend
+
+COPY frontend/package.json frontend/yarn.lock* ./
+RUN corepack enable && yarn install --frozen-lockfile || yarn install
+
+COPY frontend/ .
+
+ENV HOST=0.0.0.0 \
+    PORT=3000 \
+    CHOKIDAR_USEPOLLING=true \
+    WDS_SOCKET_PORT=0
+
+EXPOSE 3000
+
+CMD ["yarn", "start"]

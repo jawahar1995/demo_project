@@ -1,0 +1,26 @@
+# User Journey: Onboarding & Zero-to-Test Creation
+
+## Persona: QA Engineer / Manual Tester
+## Objective: Go from zero setup to a passing, reliable automated test in under 5 minutes without writing code.
+
+## Competitive Benchmark
+- **Competitors (Mabl/Testim)**: Require installing a browser extension, recording a flow, and manually adding assertions. Setup can take 15-30 minutes.
+- **Greenlight Advantage**: True zero-config onboarding. The AI agent infers the app structure, auto-generates assertions, and validates the test in a sandbox instantly.
+
+## Step-by-Step User Journey
+1. **Initialization**: User navigates to the Greenlight dashboard and enters the target application URL (e.g., `https://staging.makerbay.com`).
+2. **Goal Definition**: User types a natural language prompt: "Create a test for user login with valid credentials."
+3. **Autonomous Exploration**: Greenlight agent launches a headless browser, navigates to the URL, and maps the DOM to identify the email input, password input, and submit button.
+4. **Test Synthesis**: Agent generates the test script (e.g., Playwright), automatically inferring assertions (e.g., "assert URL contains '/dashboard'" and "assert visible 'Welcome'").
+5. **Instant Validation**: Agent executes the generated test in a sandboxed cloud environment and returns a "Passed" status with a video recording and step-by-step log.
+6. **Save & Tag**: User clicks "Save to Repository", and the test is automatically committed to the project's Git repo with appropriate tags (e.g., `@smoke`, `@login`).
+
+## System Expectations (Must Work)
+- [ ] **No Local Setup**: The user must not need to install Node.js, Playwright, or any local dependencies to create the first test.
+- [ ] **Accurate Selector Generation**: The agent must prioritize stable selectors (`data-testid`, `aria-label`) over fragile ones (absolute XPath).
+- [ ] **Sub-5-Minute Time-to-Value**: The entire flow from URL entry to a passing sandbox execution must complete in under 5 minutes.
+- [ ] **Clear Feedback**: If the agent cannot find an element, it must ask a specific clarifying question (e.g., "I couldn't find the submit button. Can you provide its ID or text?") rather than failing silently.
+
+## Success Metrics
+- Time to first passing test: < 5 minutes.
+- First-time user success rate: > 90%.

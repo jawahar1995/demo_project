@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="description" content="Greenlight — AI generates, runs, and self-heals browser tests for your web app. Plays with GitHub Actions, GitLab CI, CircleCI, and Azure DevOps out of the box." />
+    <title>Greenlight · AI QA Platform</title>
+
+    <!-- Apply the saved theme before first paint. Without this, a
+         dark-mode user gets a white flash on every load, and routes
+         that don't mount ThemeToggle never go dark at all. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- OpenGraph -->
+    <meta property="og:site_name" content="Greenlight" />
+    <meta property="og:title" content="Greenlight — Ship with a Greenlight." />
+    <meta property="og:description" content="AI generates, runs, and self-heals browser tests for your web app. Plays with GitHub Actions, GitLab CI, CircleCI, and Azure DevOps out of the box." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://greenlightyourapp.com/" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Greenlight — AI QA platform" />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Greenlight — Ship with a Greenlight." />
+    <meta name="twitter:description" content="AI generates, runs, and self-heals browser tests for your web app. Plays with GitHub Actions, GitLab CI, CircleCI, and Azure DevOps out of the box." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <link rel="alternate icon" type="image/png" sizes="64x64" href="%PUBLIC_URL%/favicon.png" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <noscript>Greenlight — sign in with email/password, Google, or GitHub. You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
