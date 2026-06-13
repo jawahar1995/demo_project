@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "1.9.18",
+  "version": "1.9.19",
   "private": true,
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
