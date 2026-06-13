@@ -564,6 +564,7 @@ async def _openrouter_complete(
             {"role": "user", "content": _build_user_content(user_prompt, images)},
         ],
         "temperature": 0.4,
+        "max_tokens": 4000,
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
